@@ -1,0 +1,346 @@
+[
+    {
+        "name": "symbol",
+        "description": "Symbol"
+    },
+    {
+        "name": "Price",
+        "description": "Price"
+    },
+    {
+        "name": "Change",
+        "description": "Change %"
+    },
+    {
+        "name": "Volume",
+        "description": "Volume"
+    },
+    {
+        "name": "RelativeVolume",
+        "description": "Rel Volume"
+    },
+    {
+        "name": "MarketCap",
+        "description": "Market cap"
+    },
+    {
+        "name": "PriceToEarnings",
+        "description": "P/E"
+    },
+    {
+        "name": "EpsDiluted",
+        "description": "EPS dil TTM"
+    },
+    {
+        "name": "EpsDilutedGrowth",
+        "description": "EPS dil growth TTM YoY"
+    },
+    {
+        "name": "DividendsYield",
+        "description": "Div yield % TTM"
+    },
+    {
+        "name": "Sector",
+        "description": "Sector"
+    },
+    {
+        "name": "AnalystRating",
+        "description": "Analyst Rating"
+    },
+    {
+        "name": "Performance",
+        "description": "Perf % 1W"
+    },
+    {
+        "name": "Performance_1",
+        "description": "Perf % 1M"
+    },
+    {
+        "name": "Performance_2",
+        "description": "Perf % 3M"
+    },
+    {
+        "name": "Performance_3",
+        "description": "Perf % 6M"
+    },
+    {
+        "name": "Performance_4",
+        "description": "Perf % YTD"
+    },
+    {
+        "name": "Performance_5",
+        "description": "Perf % 1Y"
+    },
+    {
+        "name": "Performance_6",
+        "description": "Perf % 5Y"
+    },
+    {
+        "name": "Performance_7",
+        "description": "Perf % 10Y"
+    },
+    {
+        "name": "Performance_8",
+        "description": "Perf % All Time"
+    },
+    {
+        "name": "Volatility",
+        "description": "Volatility 1W"
+    },
+    {
+        "name": "Volatility_1",
+        "description": "Volatility 1M"
+    },
+    {
+        "name": "MarketCapPerf",
+        "description": "Market cap perf % 1Y"
+    },
+    {
+        "name": "PriceToEarningsToGrowth",
+        "description": "PEG TTM"
+    },
+    {
+        "name": "PriceToSales",
+        "description": "P/S"
+    },
+    {
+        "name": "PriceToBook",
+        "description": "P/B"
+    },
+    {
+        "name": "PriceToCashFlow",
+        "description": "P/CF"
+    },
+    {
+        "name": "PriceToFreeCashFlow",
+        "description": "P/FCF"
+    },
+    {
+        "name": "PriceToCashRatio",
+        "description": "Price / cash"
+    },
+    {
+        "name": "Ev",
+        "description": "EV"
+    },
+    {
+        "name": "EvToRevenue",
+        "description": "EV / revenue TTM"
+    },
+    {
+        "name": "EvToEbit",
+        "description": "EV / EBIT TTM"
+    },
+    {
+        "name": "EvToEbitda",
+        "description": "EV / EBITDA TTM"
+    },
+    {
+        "name": "DividendsPerShare",
+        "description": "Div per share FY"
+    },
+    {
+        "name": "DividendsPerShare_1",
+        "description": "Div per share FQ"
+    },
+    {
+        "name": "DividendsYieldForward",
+        "description": "Div yield % (indicated)"
+    },
+    {
+        "name": "DividendPayoutRatio",
+        "description": "Div payout ratio % TTM"
+    },
+    {
+        "name": "DividendsPerShareGrowth",
+        "description": "DPS growth Annual YoY"
+    },
+    {
+        "name": "ContinuousDivPayout",
+        "description": "Cont div payout"
+    },
+    {
+        "name": "ContinuousDivGrowth",
+        "description": "Cont div growth"
+    },
+    {
+        "name": "GrossMargin",
+        "description": "Gross margin TTM"
+    },
+    {
+        "name": "OperatingMargin",
+        "description": "Operating margin TTM"
+    },
+    {
+        "name": "PreTaxMargin",
+        "description": "Pretax margin TTM"
+    },
+    {
+        "name": "NetMargin",
+        "description": "Net margin TTM"
+    },
+    {
+        "name": "FreeCashFlowMargin",
+        "description": "FCF margin TTM"
+    },
+    {
+        "name": "ReturnOnAssets",
+        "description": "ROA TTM"
+    },
+    {
+        "name": "ReturnOnEquity",
+        "description": "ROE TTM"
+    },
+    {
+        "name": "ReturnOnInvestedCapital",
+        "description": "ROIC TTM"
+    },
+    {
+        "name": "ResearchNDevelopmentRatio",
+        "description": "R&D ratio TTM"
+    },
+    {
+        "name": "SellingGeneralNAdminExpensesRatio",
+        "description": "SG&A ratio TTM"
+    },
+    {
+        "name": "TechnicalRating",
+        "description": "Tech Rating"
+    },
+    {
+        "name": "RatingMa",
+        "description": "MA Rating"
+    },
+    {
+        "name": "RatingOscillators",
+        "description": "Os Rating"
+    },
+    {
+        "name": "RelativeStrengthIndex",
+        "description": "RSI (14)"
+    },
+    {
+        "name": "Momentum",
+        "description": "Mom (10)"
+    },
+    {
+        "name": "AwesomeOscillator",
+        "description": "AO"
+    },
+    {
+        "name": "CommodityChannelIndex",
+        "description": "CCI (20)"
+    },
+    {
+        "name": "Stochastic",
+        "description": "Stoch (14,3,3) %K"
+    },
+    {
+        "name": "Stochastic_1",
+        "description": "Stoch (14,3,3) %D"
+    },
+    {
+        "name": "Macd",
+        "description": "MACD (12,26) Level"
+    },
+    {
+        "name": "Macd_1",
+        "description": "MACD (12,26) Signal"
+    },
+    {
+        "name": "RecentFiscalPeriod",
+        "description": "Fiscal period"
+    },
+    {
+        "name": "FiscalPeriodEndDate",
+        "description": "Fiscal period end"
+    },
+    {
+        "name": "CashFromOperating",
+        "description": "Operating CF TTM"
+    },
+    {
+        "name": "CashFromInvesting",
+        "description": "Investing CF TTM"
+    },
+    {
+        "name": "CashFromFinancing",
+        "description": "Financing CF TTM"
+    },
+    {
+        "name": "FreeCashFlow",
+        "description": "FCF TTM"
+    },
+    {
+        "name": "CapitalExpenditures",
+        "description": "CAPEX TTM"
+    },
+    {
+        "name": "TotalAssets",
+        "description": "Total assets FQ"
+    },
+    {
+        "name": "TotalCurrentAssets",
+        "description": "Current assets FQ"
+    },
+    {
+        "name": "CashNShortTermInvest",
+        "description": "Cash on hand FQ"
+    },
+    {
+        "name": "TotalLiabilities",
+        "description": "Total liabilities FQ"
+    },
+    {
+        "name": "TotalDebt",
+        "description": "Total debt FQ"
+    },
+    {
+        "name": "NetDebt",
+        "description": "Net debt FQ"
+    },
+    {
+        "name": "TotalEquity",
+        "description": "Total equity FQ"
+    },
+    {
+        "name": "CurrentRatio",
+        "description": "Current ratio FQ"
+    },
+    {
+        "name": "QuickRatio",
+        "description": "Quick ratio FQ"
+    },
+    {
+        "name": "DebtToEquityRatio",
+        "description": "Debt / equity FQ"
+    },
+    {
+        "name": "CashToDebt",
+        "description": "Cash / debt FQ"
+    },
+    {
+        "name": "TotalRevenue",
+        "description": "Total revenue"
+    },
+    {
+        "name": "GrossProfit",
+        "description": "Gross profit"
+    },
+    {
+        "name": "OperatingIncome",
+        "description": "Operating income"
+    },
+    {
+        "name": "NetIncome",
+        "description": "Net income"
+    },
+    {
+        "name": "Ebitda",
+        "description": "EBITDA"
+    },
+    {
+        "name": "RevenueGrowth",
+        "description": "Revenue growth"
+    }
+]
