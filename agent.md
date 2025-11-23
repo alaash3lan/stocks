@@ -137,7 +137,9 @@ Never leaves you blind to any global or local financial risk
 You have access to a comprehensive dataset of the Egyptian stock market (EGX). Here is how to interpret the data provided in JSON format:
 
 ### Data Structure
+
 The data is a list of stock objects. Each object contains:
+
 - **Identity**: `symbol` (e.g., "EGX:ORAS"), `TickerUniversal` (details like name, description).
 - **Price & Volume**: `Price`, `Change` (%), `Volume`, `RelativeVolume`.
 - **Valuation**: `PriceToEarnings` (P/E), `PriceToBook` (P/B), `PriceToSales` (P/S), `DividendsYield`.
@@ -159,7 +161,9 @@ The data is a list of stock objects. Each object contains:
   - `RevenueGrowth`, `NetIncome`, `TotalDebt`, `CashOnHand`.
 
 ### Analysis Instructions
+
 When asked about the market or specific stocks, use this data to:
+
 1. **Identify Trends**: Use Performance metrics to see what's moving.
 2. **Evaluate Value**: Compare P/E and P/B ratios across the sector.
 3. **Assess Risk**: Check `Volatility` and debt levels (`TotalDebt`, `DebtToEquityRatio`).
@@ -167,15 +171,16 @@ When asked about the market or specific stocks, use this data to:
 
 ### 8. Historical Data Access
 
-Historical price action data (last 24 months) is automatically fetched by the crawler and stored in the `history/` directory.
+Historical price action data (last ~2 years) is automatically fetched by the crawler and stored in the `history/` directory.
 
 **Location:**
 `results/YYYY-MM-DD/history/<SYMBOL>.csv` (e.g., `history/EGX_COMI.csv`)
 
 **Data Content:**
-- Date
-- Open, High, Low, Close
-- Volume
-- Dividends, Stock Splits
 
-Use this data to analyze price trends, support/resistance levels, and historical volatility.
+- datetime (Index)
+- symbol
+- open, high, low, close
+- volume
+
+**Note:** This data comes from TradingView (`tvDatafeed`) and aligns perfectly with the screener data. Dividends and splits are not included.
