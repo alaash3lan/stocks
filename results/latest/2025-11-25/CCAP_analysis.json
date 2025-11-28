@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-25",
+    "analysis_time": "14:53:12",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "CCAP",
+    "current_price": 3.27,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No reversal patterns found"
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No continuation patterns found"
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "NEUTRAL",
+      "indicators": {
+        "strategy": "Trend Following",
+        "signal": "NEUTRAL",
+        "quality": "Low",
+        "indicators": {
+          "ma_10": 2.754,
+          "ma_20": 2.793,
+          "adx": 13.823741452285281
+        },
+        "stop": null
+      },
+      "recommendation": {
+        "action": "NEUTRAL",
+        "target": null,
+        "stop_loss": null,
+        "reasoning": "No clear trend signal"
+      }
+    }
+  },
+  "volume_analysis": {
+    "volume_spike": true,
+    "explanation": "Strong volume confirmation (1.5x+ above average)"
+  },
+  "final_consensus": {
+    "signal": "NEUTRAL",
+    "confidence": "Medium",
+    "reasoning": "No clear actionable signals"
+  }
+}

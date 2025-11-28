@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-23",
+    "analysis_time": "11:21:43",
+    "timeframe": "Weekly",
+    "methodology": "Peter Brandt Classical Analysis"
+  },
+  "stock": {
+    "symbol": "EGX:OBRI",
+    "current_price": 21.1,
+    "currency": "EGP"
+  },
+  "patterns_detected": [],
+  "trendline_analysis": {
+    "breakout_type": "Downtrend Breakout",
+    "trendline_touches": 4,
+    "rule_of_4_satisfied": true,
+    "breakout_price": 21.1,
+    "explanation": "Trendline with 4 touches broken - significant event"
+  },
+  "volume_analysis": {
+    "volume_spike": true,
+    "explanation": "Strong volume confirmation (1.5x+ above average)"
+  },
+  "risk_management": {},
+  "recommendation": {
+    "signal": "NEUTRAL",
+    "reasoning": "No clear classical patterns detected at this time",
+    "confidence": "N/A",
+    "time_horizon": "Wait for pattern formation"
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "metadata": {
+    "scan_date": "2025-11-23",
+    "scan_time": "20:09:21",
+    "timeframe": "Weekly",
+    "total_stocks_scanned": 55
+  },
+  "summary": {
+    "strong_buy_signals": 1,
+    "buy_signals": 0,
+    "neutral": 54,
+    "total_with_patterns": 2
+  },
+  "top_picks": [
+    {
+      "rank": 1,
+      "symbol": "EGX:ALCN",
+      "price": 25.89,
+      "signal": "STRONG BUY",
+      "pattern": "Ascending Triangle",
+      "target": 28.0,
+      "potential_gain_pct": 8.2,
+      "stop_loss": 20.58,
+      "risk_reward_ratio": 0.4
+    }
+  ],
+  "detailed_results": [
+    {
+      "symbol": "EGX:ADCI",
+      "price": 213.58,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AIFI",
+      "price": 2.3,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ALCN",
+      "price": 25.89,
+      "patterns": [
+        "Ascending Triangle"
+      ],
+      "signal": "STRONG BUY",
+      "target": 28.0,
+      "stop": 20.58,
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ALUM",
+      "price": 16.71,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AMOC",
+      "price": 6.84,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:APSW",
+      "price": 9.67,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ARVA",
+      "price": 9.01,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ATQA",
+      "price": 9.74,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AXPH",
+      "price": 807.51,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:BIOC",
+      "price": 64.0,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CPCI",
+      "price": 260.66,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:DOMT",
+      "price": 23.05,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EAST",
+      "price": 47.99,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:EFIC",
+      "price": 214.3,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EGAL",
+      "price": 191.3,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ELWA",
+      "price": 1.03,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ETRS",
+      "price": 6.51,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:FNAR",
+      "price": 4.9,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:GSSC",
+      "price": 240.63,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:IBCT",
+      "price": 8.9,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ICFC",
+      "price": 14.42,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ICMI",
+      "price": 6.77,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:IEEC",
+      "price": 0.41,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:IFAP",
+      "price": 18.69,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:INFI",
+      "price": 107.06,
+      "patterns": [
+        "Cup with Handle (Forming)"
+      ],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:JUFO",
+      "price": 24.11,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:KABO",
+      "price": 7.13,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MBSC",
+      "price": 229.79,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MEPA",
+      "price": 1.73,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MFPC",
+      "price": 28.56,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MHOT",
+      "price": 25.49,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MICH",
+      "price": 29.52,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MKIT",
+      "price": 3.13,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MPCI",
+      "price": 182.76,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MPCO",
+      "price": 1.79,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MPRC",
+      "price": 28.6,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MTIE",
+      "price": 7.05,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NCCW",
+      "price": 6.61,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NINH",
+      "price": 9.79,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NIPH",
+      "price": 99.96,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:OCPH",
+      "price": 194.77,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:OLFI",
+      "price": 22.8,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:PHTV",
+      "price": 170.5,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:POUL",
+      "price": 27.98,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:RUBX",
+      "price": 10.47,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SCEM",
+      "price": 64.0,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SCTS",
+      "price": 275.02,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:SIPC",
+      "price": 2.9,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SKPC",
+      "price": 19.12,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SMFR",
+      "price": 192.12,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SPHT",
+      "price": 1.91,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SPIN",
+      "price": 10.09,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SPMD",
+      "price": 0.36,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:TRTO",
+      "price": 0.03,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:VERT",
+      "price": 2.6,
+      "patterns": [],
+      "signal": "NEUTRAL",
+      "target": null,
+      "stop": null,
+      "volume_spike": true
+    }
+  ]
+}

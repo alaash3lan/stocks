@@ -1,7 +1,7 @@
 # 📊 Classical Analysis: EGX:COMI
 
 **Date:** 2025-11-23
-**Price:** 106.80
+**Price:** 106.40
 
 ## 🏛️ Chart Patterns
 No clear classical patterns detected.

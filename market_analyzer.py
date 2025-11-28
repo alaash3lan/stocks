@@ -19,10 +19,10 @@ import argparse
 import json
 import os
 import time
-import datetime
+from datetime import datetime
 import re
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 from enum import Enum
 
 import requests
@@ -33,6 +33,9 @@ from tvDatafeed import TvDatafeed, Interval
 # Import new modules
 from classical_patterns import PatternRecognizer
 from trendline_analysis import TrendlineAnalyzer
+from output_formatter import OutputFormatter
+from data_processor import DataProcessor
+from cape_calculator import CAPECalculator
 
 # ============================================================================
 # CONFIGURATION
@@ -164,48 +167,97 @@ class MarketAnalyzer:
         except Exception as e:
             return None
 
-    def analyze_technical(self, df, symbol):
-        """Performs technical analysis on a dataframe (Weekly Timeframe)."""
-        if df is None or len(df) < 50:
-            return None
+    def analyze_technical(self, symbol: str) -> Dict[str, Any]:
+        """
+        Perform technical analysis on a single stock using Tri-Strategy.
+        Returns: Dict with price, patterns, trend signal, and volume status.
+        """
+        try:
+            # Fetch data (Weekly)
+            df = self.tv.get_hist(symbol=symbol, exchange="EGX", interval=Interval.in_daily, n_bars=1000)
+            if df is None or df.empty:
+                return None
+                
+            # Convert to weekly
+            weekly_df = DataProcessor.prepare_weekly_data(df)
+            if weekly_df is None or len(weekly_df) < 30:
+                return None
             
-        # Resample to Weekly Timeframe (Peter Brandt's Rule)
-        # Logic: Open=First, High=Max, Low=Min, Close=Last, Volume=Sum
-        weekly_df = df.resample('W').agg({
-            'open': 'first',
-            'high': 'max',
-            'low': 'min',
-            'close': 'last',
-            'volume': 'sum'
-        }).dropna()
-        
-        if len(weekly_df) < 20: # Need at least 20 weeks of data
+            current_price = weekly_df['close'].iloc[-1]
+            
+            # Pattern Recognition (Tri-Strategy)
+            recognizer = PatternRecognizer(weekly_df)
+            classic_patterns = recognizer.analyze_classic()
+            continuation_patterns = recognizer.analyze_continuation()
+            trend_signal = recognizer.detect_trend_following()
+            
+            # Volume Analysis
+            avg_volume = weekly_df['volume'].rolling(20).mean().iloc[-1]
+            current_volume = weekly_df['volume'].iloc[-1]
+            volume_spike = current_volume > (avg_volume * 1.5)
+            
+            # Advanced Indicators
+            obv_div = recognizer.detect_obv_divergence()
+            atr_data = recognizer.calculate_atr_stop()
+            bb_squeeze = recognizer.detect_bollinger_squeeze()
+            
+            # Determine Signals per Strategy
+            
+            # 1. Classical Signal
+            classical_signal = "NEUTRAL"
+            if classic_patterns:
+                # Check if any pattern is a breakout
+                breakouts = [p for p in classic_patterns if p.get('breakout', False)]
+                if breakouts:
+                    # Check direction
+                    bullish = any('Bullish' in p['pattern'] or 'Cup' in p['pattern'] or 'Double Bottom' in p['pattern'] for p in breakouts)
+                    bearish = any('Bearish' in p['pattern'] for p in breakouts)
+                    indecision = any('Indecision' in p['pattern'] for p in breakouts)
+                    
+                    if bullish: classical_signal = "BUY"
+                    elif bearish: classical_signal = "SELL"
+                    elif indecision: classical_signal = "INDECISION"
+            
+            # 2. Continuation Signal
+            continuation_signal = "NEUTRAL"
+            if continuation_patterns:
+                breakouts = [p for p in continuation_patterns if p.get('breakout', False)]
+                if breakouts:
+                    continuation_signal = "BUY" # Most continuation patterns here are bullish (Flags, Pennants)
+            
+            # 3. Trend Signal
+            trend_verdict = "NEUTRAL"
+            if trend_signal and trend_signal.get('signal'):
+                trend_verdict = trend_signal['signal'] # BUY or SELL
+                
+            return {
+                "price": current_price,
+                "strategies": {
+                    "classical": {
+                        "signal": classical_signal,
+                        "patterns": classic_patterns,
+                        "confidence": "High" if volume_spike else "Medium"
+                    },
+                    "continuation": {
+                        "signal": continuation_signal,
+                        "patterns": continuation_patterns
+                    },
+                    "trend": {
+                        "signal": trend_verdict,
+                        "details": trend_signal
+                    }
+                },
+                "advanced_indicators": {
+                    "obv_divergence": obv_div,
+                    "atr": atr_data,
+                    "bollinger_squeeze": bb_squeeze
+                },
+                "volume_spike": volume_spike
+            }
+            
+        except Exception as e:
+            print(f"Error analyzing {symbol}: {e}")
             return None
-
-        # Classical Pattern Recognition (on Weekly Data)
-        recognizer = PatternRecognizer(weekly_df)
-        patterns = recognizer.analyze_all()
-        
-        # Trendline Analysis (on Weekly Data)
-        trend_analyzer = TrendlineAnalyzer(weekly_df)
-        trend_breakout = trend_analyzer.find_trendline('resistance')
-        trend_breakdown = trend_analyzer.find_trendline('support')
-        
-        # Basic Indicators (Weekly Context)
-        last_close = weekly_df['close'].iloc[-1]
-        avg_vol = weekly_df['volume'].rolling(10).mean().iloc[-1] # 10-week avg
-        curr_vol = weekly_df['volume'].iloc[-1]
-        vol_spike = curr_vol > (avg_vol * 1.5)
-        
-        return {
-            'symbol': symbol,
-            'price': last_close,
-            'patterns': patterns,
-            'trend_breakout': trend_breakout,
-            'trend_breakdown': trend_breakdown,
-            'volume_spike': vol_spike
-        }
-
     # ========================================================================
     # MODE 1: COLLECT & ANALYZE ALL
     # ========================================================================
@@ -233,26 +285,93 @@ class MarketAnalyzer:
         
         # 2. Analyze All
         print(f"\n📊 Analyzing {len(result_list)} stocks...")
-        history_dir = os.path.join(self.output_dir, "history")
-        os.makedirs(history_dir, exist_ok=True)
         
         analysis_results = []
         for i, stock in enumerate(result_list):
             symbol = stock["symbol"]
             print(f"  [{i+1}/{len(result_list)}] Analyzing {symbol}...", end="")
             
-            df = self.fetch_history(symbol, history_dir)
-            if df is not None:
-                res = self.analyze_technical(df, symbol)
-                if res:
-                    analysis_results.append(res)
+            res = self.analyze_technical(symbol)
+            if res:
+                res['symbol'] = symbol # Ensure symbol is in result
+                analysis_results.append(res)
                 print(" ✓")
             else:
                 print(" ✗")
             time.sleep(0.5)
             
         # Save Report
-        self.save_technical_report(analysis_results, "all_market_analysis.md")
+        today_date = datetime.now().strftime("%Y-%m-%d")
+        date_dir = os.path.join(self.output_dir, today_date)
+        os.makedirs(date_dir, exist_ok=True)
+        
+        # JSON Report
+        json_data = OutputFormatter.format_market_scan(analysis_results)
+        json_file = os.path.join(date_dir, "all_market_scan.json")
+        OutputFormatter.save_json(json_data, json_file)
+        
+        # Markdown Summary
+        md_file = os.path.join(date_dir, "all_market_scan.md")
+        with open(md_file, 'w', encoding='utf-8') as f:
+            f.write(f"# 🚀 Market Scan Report: {today_date}\n\n")
+            f.write(f"**Total Analyzed:** {len(analysis_results)}\n")
+            f.write(f"**Strong Buy:** {json_data['summary']['strong_buy_signals']}\n")
+            f.write(f"**Buy:** {json_data['summary']['buy_signals']}\n")
+            f.write(f"**Sell:** {sum(1 for r in json_data['detailed_results'] if r['signal'] == 'SELL')}\n")
+            f.write(f"**Neutral:** {json_data['summary']['neutral']}\n\n")
+            
+            # Top Picks Section
+            if json_data['top_picks']:
+                f.write("## 🏆 Top Picks (Strong Buy)\n")
+                f.write("| Rank | Symbol | Price | Signal | Reason | Target | Stop |\n")
+                f.write("|---|---|---|---|---|---|---|\n")
+                for p in json_data['top_picks']:
+                    f.write(f"| {p['rank']} | {p['symbol']} | {p['price']} | {p['signal']} | {p['primary_reason']} | {p['target']} | {p['stop_loss']} |\n")
+                f.write("\n")
+            
+            # Buy Signals Section
+            buy_stocks = [r for r in json_data['detailed_results'] if r['signal'] == 'BUY']
+            if buy_stocks:
+                f.write("## 📈 Buy Signals\n")
+                f.write("| Symbol | Price | Strategies | Volume |\n")
+                f.write("|---|---|---|---|\n")
+                for r in buy_stocks:
+                    strategies = ", ".join(r['strategies_triggered']) if r['strategies_triggered'] else "None"
+                    volume_icon = "🔥" if r['volume_spike'] else "📊"
+                    f.write(f"| {r['symbol']} | {r['price']} | {strategies} | {volume_icon} |\n")
+                f.write("\n")
+            
+            # Sell Signals Section
+            sell_stocks = [r for r in json_data['detailed_results'] if r['signal'] == 'SELL']
+            if sell_stocks:
+                f.write("## 📉 Sell Signals (Avoid)\n")
+                f.write("| Symbol | Price | Strategies | Volume |\n")
+                f.write("|---|---|---|---|\n")
+                for r in sell_stocks:
+                    strategies = ", ".join(r['strategies_triggered']) if r['strategies_triggered'] else "None"
+                    volume_icon = "🔥" if r['volume_spike'] else "📊"
+                    f.write(f"| {r['symbol']} | {r['price']} | {strategies} | {volume_icon} |\n")
+                f.write("\n")
+            
+            # Neutral Section (limit to first 20 for brevity)
+            neutral_stocks = [r for r in json_data['detailed_results'] if r['signal'] == 'NEUTRAL']
+            if neutral_stocks:
+                f.write(f"## ⚪ Neutral (No Clear Signal) - Showing {min(20, len(neutral_stocks))} of {len(neutral_stocks)}\n")
+                f.write("| Symbol | Price | Volume |\n")
+                f.write("|---|---|---|\n")
+                for r in neutral_stocks[:20]:
+                    volume_icon = "🔥" if r['volume_spike'] else "📊"
+                    f.write(f"| {r['symbol']} | {r['price']} | {volume_icon} |\n")
+                f.write("\n")
+            
+            # Legend
+            f.write("---\n")
+            f.write("**Legend:**\n")
+            f.write("- 🔥 = High Volume Spike\n")
+            f.write("- 📊 = Normal Volume\n")
+            f.write("- **Strategies:** Classic (Reversal), Continuation (Momentum), Trend (MA Crossover)\n")
+                
+        print(f"✅ Report saved to: {date_dir}")
 
     # ========================================================================
     # MODE 2: COLLECT & ANALYZE ISLAMIC ONLY
@@ -281,90 +400,244 @@ class MarketAnalyzer:
         print(f"📋 Found {len(symbols)} compliant stocks.")
         
         # Analyze
-        history_dir = os.path.join(self.output_dir, "history_islamic")
-        os.makedirs(history_dir, exist_ok=True)
-        
         analysis_results = []
         for i, symbol in enumerate(symbols):
             print(f"  [{i+1}/{len(symbols)}] Analyzing {symbol}...", end="")
             
-            df = self.fetch_history(symbol, history_dir)
-            if df is not None:
-                res = self.analyze_technical(df, symbol)
-                if res:
-                    analysis_results.append(res)
+            res = self.analyze_technical(symbol)
+            if res:
+                res['symbol'] = symbol
+                analysis_results.append(res)
                 print(" ✓")
             else:
                 print(" ✗")
             time.sleep(0.5)
             
-        self.save_technical_report(analysis_results, "islamic_market_analysis.md")
+        # Save Report
+        today_date = datetime.now().strftime("%Y-%m-%d")
+        date_dir = os.path.join(self.output_dir, today_date)
+        os.makedirs(date_dir, exist_ok=True)
+        
+        # JSON Report
+        json_data = OutputFormatter.format_market_scan(analysis_results)
+        json_file = os.path.join(date_dir, "islamic_market_scan.json")
+        OutputFormatter.save_json(json_data, json_file)
+        
+        # Markdown Summary
+        md_file = os.path.join(date_dir, "islamic_market_scan.md")
+        with open(md_file, 'w', encoding='utf-8') as f:
+            f.write(f"# ☪️ Islamic Market Scan Report: {today_date}\n\n")
+            f.write(f"**Total Analyzed:** {len(analysis_results)}\n")
+            f.write(f"**Strong Buy:** {json_data['summary']['strong_buy_signals']}\n")
+            f.write(f"**Buy:** {json_data['summary']['buy_signals']}\n")
+            f.write(f"**Sell:** {sum(1 for r in json_data['detailed_results'] if r['signal'] == 'SELL')}\n")
+            f.write(f"**Neutral:** {json_data['summary']['neutral']}\n\n")
+            
+            # Top Picks Section
+            if json_data['top_picks']:
+                f.write("## 🏆 Top Picks (Strong Buy)\n")
+                f.write("| Rank | Symbol | Price | Signal | Reason | Target | Stop |\n")
+                f.write("|---|---|---|---|---|---|---|\n")
+                for p in json_data['top_picks']:
+                    f.write(f"| {p['rank']} | {p['symbol']} | {p['price']} | {p['signal']} | {p['primary_reason']} | {p['target']} | {p['stop_loss']} |\n")
+                f.write("\n")
+            
+            # Buy Signals Section
+            buy_stocks = [r for r in json_data['detailed_results'] if r['signal'] == 'BUY']
+            if buy_stocks:
+                f.write("## 📈 Buy Signals\n")
+                f.write("| Symbol | Price | Strategies | Volume |\n")
+                f.write("|---|---|---|---|\n")
+                for r in buy_stocks:
+                    strategies = ", ".join(r['strategies_triggered']) if r['strategies_triggered'] else "None"
+                    volume_icon = "🔥" if r['volume_spike'] else "📊"
+                    f.write(f"| {r['symbol']} | {r['price']} | {strategies} | {volume_icon} |\n")
+                f.write("\n")
+            
+            # Sell Signals Section
+            sell_stocks = [r for r in json_data['detailed_results'] if r['signal'] == 'SELL']
+            if sell_stocks:
+                f.write("## 📉 Sell Signals (Avoid)\n")
+                f.write("| Symbol | Price | Strategies | Volume |\n")
+                f.write("|---|---|---|---|\n")
+                for r in sell_stocks:
+                    strategies = ", ".join(r['strategies_triggered']) if r['strategies_triggered'] else "None"
+                    volume_icon = "🔥" if r['volume_spike'] else "📊"
+                    f.write(f"| {r['symbol']} | {r['price']} | {strategies} | {volume_icon} |\n")
+                f.write("\n")
+            
+            # Neutral Section
+            neutral_stocks = [r for r in json_data['detailed_results'] if r['signal'] == 'NEUTRAL']
+            if neutral_stocks:
+                f.write("## ⚪ Neutral (No Clear Signal)\n")
+                f.write("| Symbol | Price | Volume |\n")
+                f.write("|---|---|---|\n")
+                for r in neutral_stocks:
+                    volume_icon = "🔥" if r['volume_spike'] else "📊"
+                    f.write(f"| {r['symbol']} | {r['price']} | {volume_icon} |\n")
+                f.write("\n")
+            
+            # Legend
+            f.write("---\n")
+            f.write("**Legend:**\n")
+            f.write("- 🔥 = High Volume Spike\n")
+            f.write("- 📊 = Normal Volume\n")
+            f.write("- **Strategies:** Classic (Reversal), Continuation (Momentum), Trend (MA Crossover)\n")
+                
+        print(f"✅ Report saved to: {date_dir}")
 
     # ========================================================================
     # MODE 3: COLLECT & ANALYZE SPECIFIC STOCK
     # ========================================================================
     
-    def run_single_stock(self, symbol):
-        """Mode 3: Collect & Analyze a specific stock."""
-        print(f"\n📈 Mode 3: Single Stock Analysis - {symbol}")
+
+    def run_single_stock(self, ticker: str):
+        """Mode 3: Analyze Single Stock (Tri-Strategy)."""
+        print(f"\n🔍 Mode 3: Analyzing Single Stock: {ticker}")
         print("=" * 60)
         
-        if ":" not in symbol:
-            symbol = f"EGX:{symbol}"
+        res = self.analyze_technical(ticker)
         
-        print(f"📊 Fetching data for {symbol}...")
-        df = self.fetch_history(symbol, self.output_dir, n_bars=250)
-        
-        if df is None:
-            print("❌ No data available.")
-            return
-            
-        res = self.analyze_technical(df, symbol)
         if not res:
-            print("❌ Insufficient data for analysis.")
+            print(f"❌ Could not analyze {ticker} (insufficient data or error)")
             return
-            
-        # Generate Report
-        report_file = os.path.join(self.output_dir, f"{symbol.split(':')[1]}_analysis.md")
-        with open(report_file, 'w') as f:
-            f.write(f"# 📊 Classical Analysis: {symbol}\n\n")
-            f.write(f"**Date:** {datetime.datetime.now().strftime('%Y-%m-%d')}\n")
-            f.write(f"**Price:** {res['price']:.2f}\n\n")
-            
-            f.write("## 🏛️ Chart Patterns\n")
-            if res['patterns']:
-                for p in res['patterns']:
-                    f.write(f"- **{p['pattern']}** ({p['quality']})\n")
-                    f.write(f"  - Breakout: {'✅ Yes' if p['breakout'] else '❌ No'}\n")
-                    f.write(f"  - Target: {p['target']:.2f}\n")
-                    f.write(f"  - Stop: {p['stop']:.2f}\n\n")
-            else:
-                f.write("No clear classical patterns detected.\n\n")
-            
-            f.write("## 📉 Trendline Analysis\n")
-            if res['trend_breakout']:
-                tb = res['trend_breakout']
-                f.write(f"- **🔥 Downtrend Breakout Detected!**\n")
-                f.write(f"  - Touches: {tb['touches']}\n")
-                f.write(f"  - Breakout Price: {tb['breakout_price']:.2f}\n")
-            else:
-                f.write("No major trendline breakouts.\n")
-            
-            f.write("\n## 📊 Volume Analysis\n")
-            if res['volume_spike']:
-                f.write("- ✅ **High Volume Spike** (Confirmation Signal)\n")
-            else:
-                f.write("- Normal Volume\n")
 
-            f.write("\n## 💡 Recommendation\n")
-            if res['patterns'] and any(p['breakout'] for p in res['patterns']):
-                 f.write("**🟢 STRONG BUY:** Confirmed pattern breakout.\n")
-            elif res['trend_breakout']:
-                 f.write("**🟢 BUY:** Trendline breakout confirmed.\n")
-            else:
-                 f.write("**⚪ NEUTRAL:** No clear setup.\n")
+        # Fetch EPS data for CAPE calculation
+        print("📊 Fetching EPS data...")
+        income_data = self.fetch_category("incomeStatement")
+        symbol_key = f"EGX:{ticker}" if ":" not in ticker else ticker
+        eps = income_data.get(symbol_key, {}).get('EpsDiluted', None)
+        
+        # Calculate CAPE if EPS is available
+        cape_data = None
+        if eps and eps > 0:
+            # Fetch daily data for CAPE calculation
+            daily_df = self.tv.get_hist(symbol=ticker, exchange="EGX", interval=Interval.in_daily, n_bars=1500)
+            if daily_df is not None and not daily_df.empty:
+                cape_data = CAPECalculator.calculate_cape(
+                    current_price=res['price'],
+                    current_eps=eps,
+                    daily_df=daily_df,
+                    years=5
+                )
+                print(f"✅ CAPE calculated: {cape_data['cape']}")
+        else:
+            print("⚠️  EPS data not available, skipping CAPE calculation")
+
+        # Create Date-Based Output Directory
+        today_date = datetime.now().strftime("%Y-%m-%d")
+        date_dir = os.path.join(self.output_dir, today_date)
+        os.makedirs(date_dir, exist_ok=True)
+        
+        # Generate JSON Report (Tri-Strategy)
+        json_data = OutputFormatter.format_tri_strategy_analysis(
+            ticker, res['price'], 
+            res['strategies'],
+            res['volume_spike'],
+            res.get('advanced_indicators', {})
+        )
+        json_file = os.path.join(date_dir, f"{ticker}_analysis.json")
+        OutputFormatter.save_json(json_data, json_file)
+        
+        # Generate Detailed Markdown Report
+        report_file = os.path.join(date_dir, f"{ticker}_analysis.md")
+        with open(report_file, 'w', encoding='utf-8') as f:
+            f.write(f"# 📊 {ticker} - Full Technical Analysis\n")
+            f.write(f"**Date:** {today_date} | **Price:** {res['price']:.2f} | **Timeframe:** Weekly\n\n")
             
-        print(f"✅ Report saved: {report_file}")
+            # Valuation Section (CAPE)
+            if cape_data:
+                f.write("## 💰 Valuation Metrics\n")
+                f.write(CAPECalculator.format_cape_report(cape_data))
+                f.write("\n\n")
+            
+            # Final Consensus
+            f.write("## 🎯 Final Consensus\n")
+            consensus_icon = "🟢🟢" if json_data['final_consensus']['signal'] == "STRONG BUY" else "🟢" if json_data['final_consensus']['signal'] == "BUY" else "🔴" if json_data['final_consensus']['signal'] == "SELL" else "⚪"
+            f.write(f"{consensus_icon} **{json_data['final_consensus']['signal']}** | Confidence: {json_data['final_consensus']['confidence']}\n")
+            f.write(f"*{json_data['final_consensus']['reasoning']}*\n\n")
+            
+            # Strategy 1: Classical Patterns
+            f.write("---\n## 📈 Strategy 1: Classical Patterns (Reversal)\n")
+            classic = json_data['strategies']['classic_patterns']
+            f.write(f"**Signal:** {classic['signal']} | **Action:** {classic['recommendation']['action']}\n")
+            f.write(f"**Reasoning:** {classic['recommendation']['reasoning']}\n\n")
+            if classic['patterns_detected']:
+                f.write("**Detected Patterns:**\n")
+                for p in classic['patterns_detected']:
+                    breakout_icon = "✅" if p['breakout'] else "⏳"
+                    f.write(f"- {breakout_icon} **{p['pattern']}** ({p['quality']}) - Target: {p['target']:.2f}, Stop: {p['stop_loss']:.2f}\n")
+            else:
+                f.write("*No classical patterns detected*\n")
+            
+            # Strategy 2: Continuation Patterns
+            f.write("\n---\n## 🚀 Strategy 2: Continuation Patterns (Momentum)\n")
+            cont = json_data['strategies']['continuation_patterns']
+            f.write(f"**Signal:** {cont['signal']} | **Action:** {cont['recommendation']['action']}\n")
+            f.write(f"**Reasoning:** {cont['recommendation']['reasoning']}\n\n")
+            if cont['patterns_detected']:
+                f.write("**Detected Patterns:**\n")
+                for p in cont['patterns_detected']:
+                    breakout_icon = "✅" if p['breakout'] else "⏳"
+                    f.write(f"- {breakout_icon} **{p['pattern']}** ({p['quality']}) - Target: {p['target']:.2f}, Stop: {p['stop_loss']:.2f}\n")
+            else:
+                f.write("*No continuation patterns detected*\n")
+            
+            # Strategy 3: Trend Following
+            f.write("\n---\n## 📊 Strategy 3: Trend Following (MA + ADX)\n")
+            trend = json_data['strategies']['trend_following']
+            f.write(f"**Signal:** {trend['signal']} | **Action:** {trend['recommendation']['action']}\n")
+            f.write(f"**Reasoning:** {trend['recommendation']['reasoning']}\n\n")
+            
+            if trend['indicators'].get('indicators'):
+                ind = trend['indicators']['indicators']
+                f.write("**Moving Averages:**\n")
+                f.write(f"- MA(10): {ind.get('ma_10', 0):.2f}\n")
+                f.write(f"- MA(20): {ind.get('ma_20', 0):.2f}\n")
+                f.write(f"- MA(50): {ind.get('ma_50', 0):.2f}\n\n")
+                
+                if 'adx' in ind:
+                    f.write("**Directional Movement:**\n")
+                    f.write(f"- ADX: {ind['adx']:.2f} ")
+                    f.write("(Strong Trend ✅)\n" if ind['adx'] > 25 else "(Weak Trend)\n")
+                    if 'plus_di' in ind:
+                        f.write(f"- +DI: {ind['plus_di']:.2f}\n")
+                        f.write(f"- -DI: {ind['minus_di']:.2f}\n")
+            
+            if trend['recommendation'].get('stop_loss'):
+                f.write(f"\n**Stop Loss:** {trend['recommendation']['stop_loss']:.2f}\n")
+            
+            # Advanced Indicators
+            f.write("\n---\n## 🔬 Advanced Indicators\n")
+            adv = json_data['advanced_indicators']
+            
+            # ATR
+            if adv.get('atr'):
+                atr = adv['atr']
+                f.write(f"**ATR (Volatility):** {atr['atr']:.2f}\n")
+                f.write(f"- Dynamic Stop: {atr['stop_loss']:.2f}\n")
+                f.write(f"- Target (2:1 R:R): {atr['target']:.2f}\n\n")
+            
+            # OBV Divergence
+            if adv.get('obv_divergence'):
+                obv = adv['obv_divergence']
+                obv_icon = "📈" if obv['signal'] == "Hidden Accumulation" else "📉"
+                f.write(f"{obv_icon} **OBV Divergence:** {obv['signal']}\n\n")
+            else:
+                f.write("**OBV:** No divergence detected\n\n")
+            
+            # Bollinger Squeeze
+            if adv.get('bollinger_squeeze'):
+                f.write("⚠️ **Bollinger Squeeze:** Active (Breakout imminent!)\n\n")
+            else:
+                f.write("**Bollinger Bands:** Normal width\n\n")
+            
+            # Volume
+            f.write("---\n## 📊 Volume Analysis\n")
+            vol_icon = "🔥" if json_data['volume_analysis']['volume_spike'] else "📊"
+            f.write(f"{vol_icon} {json_data['volume_analysis']['explanation']}\n")
+            
+        print(f"✅ Reports saved to: {date_dir}")
 
     # ========================================================================
     # MODE 4: GENERATE ISLAMIC LIST
@@ -389,6 +662,7 @@ class MarketAnalyzer:
         
         compliant = [r for r in results if r.status == ShariahStatus.COMPLIANT]
         
+        # Markdown Report
         outfile = os.path.join(self.output_dir, 'compliant_stocks.md')
         with open(outfile, 'w') as f:
             f.write("# ✅ Shariah Compliant Stocks\n\n")
@@ -399,8 +673,13 @@ class MarketAnalyzer:
                 debt = f"{r.debt_ratio:.2f}%" if r.debt_ratio else "N/A"
                 mcap = f"{r.market_cap:,.0f}" if r.market_cap else "N/A"
                 f.write(f"| {r.symbol} | {r.name} | {r.sector} | {debt} | {mcap} |\n")
+        
+        # JSON Report
+        json_data = OutputFormatter.format_shariah_screening(compliant)
+        json_file = os.path.join(self.output_dir, 'compliant_stocks.json')
+        OutputFormatter.save_json(json_data, json_file)
                 
-        print(f"✅ Generated list with {len(compliant)} stocks: {outfile}")
+        print(f"✅ Generated lists: {outfile} & {json_file}")
 
     # ========================================================================
     # HELPERS
@@ -425,24 +704,7 @@ class MarketAnalyzer:
             
         return StockAnalysis(symbol, "", sector, ShariahStatus.INSUFFICIENT_DATA, None, "No Data", market_cap, total_debt)
 
-    def save_technical_report(self, results, filename):
-        filepath = os.path.join(self.output_dir, filename)
-        with open(filepath, 'w') as f:
-            f.write("# 📊 Classical Technical Analysis Report\n\n")
-            f.write("| Symbol | Price | Patterns | Trend Breakout | Recommendation |\n")
-            f.write("|---|---|---|---|---|\n")
-            for r in results:
-                rec = "NEUTRAL"
-                patterns_str = ", ".join([p['pattern'] for p in r['patterns']]) if r['patterns'] else "None"
-                trend_str = "✅ Yes" if r['trend_breakout'] else "No"
-                
-                if r['patterns'] and any(p['breakout'] for p in r['patterns']):
-                    rec = "STRONG BUY"
-                elif r['trend_breakout']:
-                    rec = "BUY"
-                    
-                f.write(f"| {r['symbol']} | {r['price']:.2f} | {patterns_str} | {trend_str} | {rec} |\n")
-        print(f"✅ Report saved: {filepath}")
+
 
     def find_latest_file(self, filename):
         """Find file in the latest results directory."""

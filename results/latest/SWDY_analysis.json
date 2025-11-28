@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-23",
+    "analysis_time": "20:02:55",
+    "timeframe": "Weekly",
+    "methodology": "Dual Strategy Analysis (Reversal + Continuation)"
+  },
+  "stock": {
+    "symbol": "EGX:SWDY",
+    "current_price": 76.53,
+    "currency": "EGP"
+  },
+  "classic_patterns": {
+    "description": "Peter Brandt Classical Patterns (Reversal Focus)",
+    "patterns_detected": [],
+    "recommendation": {
+      "signal": "NEUTRAL",
+      "reasoning": "No classic reversal patterns detected",
+      "target": null,
+      "stop_loss": null,
+      "exit_strategy": "N/A"
+    }
+  },
+  "continuation_patterns": {
+    "description": "Continuation Patterns (Trend Following)",
+    "patterns_detected": [],
+    "recommendation": {
+      "signal": "NEUTRAL",
+      "reasoning": "No continuation patterns detected",
+      "target": null,
+      "stop_loss": null,
+      "exit_strategy": "N/A"
+    }
+  },
+  "volume_analysis": {
+    "volume_spike": false,
+    "explanation": "Normal volume"
+  },
+  "final_recommendation": {
+    "primary_signal": "NEUTRAL",
+    "source": "Both Strategies",
+    "confidence": "N/A",
+    "notes": "No clear signals from either strategy at this time."
+  }
+}

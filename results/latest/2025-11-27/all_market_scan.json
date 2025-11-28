@@ -1,0 +1,1702 @@
+{
+  "metadata": {
+    "scan_date": "2025-11-27",
+    "scan_time": "12:22:47",
+    "timeframe": "Weekly",
+    "total_stocks_scanned": 212
+  },
+  "summary": {
+    "strong_buy_signals": 2,
+    "buy_signals": 66,
+    "neutral": 144,
+    "total_analyzed": 212
+  },
+  "top_picks": [
+    {
+      "rank": 1,
+      "symbol": "EGX:MCRO",
+      "price": 1.26,
+      "signal": "STRONG BUY",
+      "primary_reason": "Symmetrical Triangle (Bullish Breakout)",
+      "target": 0.94,
+      "stop_loss": 0.42
+    },
+    {
+      "rank": 2,
+      "symbol": "EGX:MISR",
+      "price": 5.78,
+      "signal": "STRONG BUY",
+      "primary_reason": "Double Bottom",
+      "target": 6.02,
+      "stop_loss": 4.99
+    }
+  ],
+  "detailed_results": [
+    {
+      "symbol": "EGX:AALR",
+      "price": 191.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ABUK",
+      "price": 46.1,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ACAMD",
+      "price": 1.19,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ACAP",
+      "price": 9.82,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ACGC",
+      "price": 7.95,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ACRO",
+      "price": 106.95,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ADCI",
+      "price": 200.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ADIB",
+      "price": 23.79,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ADPC",
+      "price": 3.26,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ADRI",
+      "price": 3.9,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AFDI",
+      "price": 33.32,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AFMC",
+      "price": 60.73,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AIFI",
+      "price": 2.29,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AIH",
+      "price": 0.36,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AJWA",
+      "price": 124.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ALCN",
+      "price": 24.18,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ALUM",
+      "price": 16.36,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AMER",
+      "price": 1.7,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AMES",
+      "price": 51.3,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AMIA",
+      "price": 4.27,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AMPI",
+      "price": 2.63,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ANFI",
+      "price": 60.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ARAB",
+      "price": 0.21,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ARCC",
+      "price": 50.2,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AREH",
+      "price": 1.29,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ARVA",
+      "price": 8.85,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ASCM",
+      "price": 46.6,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ASPI",
+      "price": 0.3,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ATLC",
+      "price": 3.96,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ATQA",
+      "price": 9.35,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AXPH",
+      "price": 793.1,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:BIDI",
+      "price": 1.08,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:BIGP",
+      "price": 0.18,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:BINV",
+      "price": 34.56,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:BIOC",
+      "price": 63.42,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:BTFH",
+      "price": 2.98,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CAED",
+      "price": 65.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CANA",
+      "price": 37.7,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CCRS",
+      "price": 1.38,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CEFM",
+      "price": 100.12,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CERA",
+      "price": 1.08,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CFGH",
+      "price": 0.09,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CICH",
+      "price": 8.12,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CIEB",
+      "price": 21.85,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CIRA",
+      "price": 17.9,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CLHO",
+      "price": 11.52,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CNFN",
+      "price": 4.62,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:COMI",
+      "price": 107.65,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:COPR",
+      "price": 0.57,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:COSG",
+      "price": 1.4,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CPCI",
+      "price": 251.99,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:CRST",
+      "price": 0.49,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:CSAG",
+      "price": 34.72,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:DAPH",
+      "price": 81.97,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:DEIN",
+      "price": 13.65,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:DGTZ",
+      "price": 7.88,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:DOMT",
+      "price": 23.5,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:DSCW",
+      "price": 1.75,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:DTPP",
+      "price": 106.5,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EALR",
+      "price": 369.9,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EASB",
+      "price": 3.49,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EAST",
+      "price": 45.65,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:EBSC",
+      "price": 1.55,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ECAP",
+      "price": 32.3,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EDFM",
+      "price": 315.5,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EEII",
+      "price": 1.92,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EFIC",
+      "price": 211.54,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EFID",
+      "price": 22.25,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EFIH",
+      "price": 15.19,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EGAS",
+      "price": 44.06,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EGBE",
+      "price": 0.26,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EGCH",
+      "price": 10.13,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EGS72XL1C014",
+      "price": 0.07,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EGTS",
+      "price": 7.88,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EHDR",
+      "price": 2.17,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EIUD",
+      "price": 0.44,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EKHO",
+      "price": 0.67,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ELKA",
+      "price": 2.14,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ELNA",
+      "price": 36.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ELSH",
+      "price": 8.32,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ELWA",
+      "price": 1.04,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EMFD",
+      "price": 8.99,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ENGC",
+      "price": 37.69,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EOSB",
+      "price": 1.08,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EPCO",
+      "price": 6.26,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EPPK",
+      "price": 11.05,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Classic"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ETEL",
+      "price": 64.17,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ETRS",
+      "price": 6.26,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:EXPA",
+      "price": 14.9,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:FIRE",
+      "price": 2.27,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:FNAR",
+      "price": 4.74,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:FTNS",
+      "price": 1.22,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:FWRY",
+      "price": 14.85,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GBCO",
+      "price": 26.65,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GDWA",
+      "price": 0.94,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GGRN",
+      "price": 2.5,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GIHD",
+      "price": 40.1,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GMCI",
+      "price": 2.02,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GOCO",
+      "price": 1.3,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GPPL",
+      "price": 1.35,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GRCA",
+      "price": 27.72,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GSSC",
+      "price": 232.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GTEX",
+      "price": 0.03,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:GTWL",
+      "price": 42.23,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:HBCO",
+      "price": 4.95,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:HDBK",
+      "price": 89.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:HRHO",
+      "price": 26.89,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:IBCT",
+      "price": 8.65,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ICFC",
+      "price": 14.61,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ICID",
+      "price": 3.89,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ICLE",
+      "price": 49.2,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ICMI",
+      "price": 7.24,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:IDRE",
+      "price": 37.14,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:IEEC",
+      "price": 0.39,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:IFAP",
+      "price": 19.21,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:INEG",
+      "price": 0.53,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:INFI",
+      "price": 100.53,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:IRON",
+      "price": 37.05,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ISMA",
+      "price": 12.7,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ISMQ",
+      "price": 6.15,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ISPH",
+      "price": 11.08,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:JUFO",
+      "price": 23.09,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:KABO",
+      "price": 6.31,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:KRDI",
+      "price": 0.6,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:KWIN",
+      "price": 66.12,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:KZPC",
+      "price": 9.92,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:LCSW",
+      "price": 25.19,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:LUTS",
+      "price": 0.59,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MAAL",
+      "price": 3.8,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MBSC",
+      "price": 240.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MCQE",
+      "price": 143.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MCRO",
+      "price": 1.26,
+      "signal": "STRONG BUY",
+      "strategies_triggered": [
+        "Classic",
+        "Trend"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:MEGM",
+      "price": 12.54,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:MENA",
+      "price": 4.67,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MFPC",
+      "price": 28.2,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MHOT",
+      "price": 25.17,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MILS",
+      "price": 115.47,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MIPH",
+      "price": 323.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MISR",
+      "price": 5.78,
+      "signal": "STRONG BUY",
+      "strategies_triggered": [
+        "Classic",
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MKIT",
+      "price": 2.98,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MMAT",
+      "price": 2.92,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MOED",
+      "price": 0.74,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MOIL",
+      "price": 0.4,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MOIN",
+      "price": 28.7,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MOSC",
+      "price": 185.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MPCI",
+      "price": 166.23,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MPCO",
+      "price": 1.74,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MPRC",
+      "price": 27.29,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:MTIE",
+      "price": 7.03,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NAHO",
+      "price": 0.12,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NCCW",
+      "price": 5.79,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NDRL",
+      "price": 5.62,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NEDA",
+      "price": 2.37,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NHPS",
+      "price": 95.01,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NINH",
+      "price": 9.45,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:NIPH",
+      "price": 90.8,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:OBRI",
+      "price": 26.79,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:OCDI",
+      "price": 18.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:OCPH",
+      "price": 189.8,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ODIN",
+      "price": 2.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:OFH",
+      "price": 0.54,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:OIH",
+      "price": 1.02,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:OLFI",
+      "price": 22.3,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ORAS",
+      "price": 479.01,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ORWE",
+      "price": 22.05,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:PHAR",
+      "price": 69.95,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:PHDC",
+      "price": 8.13,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:PHTV",
+      "price": 173.5,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:POUL",
+      "price": 27.3,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:PRCL",
+      "price": 13.75,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:PRDC",
+      "price": 4.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:PRMH",
+      "price": 1.29,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:QNBE",
+      "price": 40.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:RACC",
+      "price": 8.5,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:RAKT",
+      "price": 23.33,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:RAYA",
+      "price": 2.71,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:RKAZ",
+      "price": 2.89,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:RMDA",
+      "price": 4.18,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ROTO",
+      "price": 31.8,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:RREI",
+      "price": 2.3,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:RTVC",
+      "price": 3.9,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:RUBX",
+      "price": 9.8,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SAIB",
+      "price": 2.53,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SAUD",
+      "price": 15.1,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SCEM",
+      "price": 64.48,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SCFM",
+      "price": 255.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SCTS",
+      "price": 342.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:SEIG",
+      "price": 186.21,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SIPC",
+      "price": 2.76,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SKPC",
+      "price": 18.82,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SMFR",
+      "price": 190.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SNFC",
+      "price": 9.16,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SPHT",
+      "price": 1.87,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SPMD",
+      "price": 0.34,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SVCE",
+      "price": 6.57,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:SWDY",
+      "price": 77.16,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:TALM",
+      "price": 15.9,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:TANM",
+      "price": 4.55,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:TAQA",
+      "price": 12.9,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:TMGH",
+      "price": 71.5,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:TRTO",
+      "price": 0.03,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:UBEE",
+      "price": 15.2,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:UEFM",
+      "price": 483.45,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:UNIP",
+      "price": 0.25,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:UNIT",
+      "price": 10.42,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:UPMS",
+      "price": 7.1,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:UTOP",
+      "price": 33.2,
+      "signal": "SELL",
+      "strategies_triggered": [
+        "Trend Breakdown"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:VERT",
+      "price": 2.81,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:WCDF",
+      "price": 460.0,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:WKOL",
+      "price": 329.0,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ZEOT",
+      "price": 5.39,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:ZMID",
+      "price": 5.94,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    }
+  ]
+}

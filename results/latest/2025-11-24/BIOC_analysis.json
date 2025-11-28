@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-24",
+    "analysis_time": "10:45:06",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "BIOC",
+    "current_price": 63.5,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No reversal patterns found"
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No continuation patterns found"
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "NEUTRAL",
+      "indicators": {
+        "ma_10": 65.67099999999999,
+        "ma_20": 59.7605,
+        "adx": 40.22481773929133
+      },
+      "recommendation": {
+        "action": "NEUTRAL",
+        "target": null,
+        "stop_loss": null,
+        "reasoning": "No clear trend signal"
+      }
+    }
+  },
+  "volume_analysis": {
+    "volume_spike": false,
+    "explanation": "Normal volume"
+  },
+  "final_consensus": {
+    "signal": "NEUTRAL",
+    "confidence": "Medium",
+    "reasoning": "No clear actionable signals"
+  }
+}

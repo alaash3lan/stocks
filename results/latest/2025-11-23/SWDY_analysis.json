@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-23",
+    "analysis_time": "21:27:11",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "SWDY",
+    "current_price": 76.53,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No reversal patterns found"
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No continuation patterns found"
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "BUY",
+      "indicators": {
+        "ma_10": 76.44,
+        "ma_20": 76.25800000000001,
+        "adx": 18.874543401846054
+      },
+      "recommendation": {
+        "action": "BUY",
+        "target": "OPEN",
+        "stop_loss": 76.26,
+        "reasoning": "Price > 10MA > 20MA with strong ADX"
+      }
+    }
+  },
+  "volume_analysis": {
+    "volume_spike": false,
+    "explanation": "Normal volume"
+  },
+  "final_consensus": {
+    "signal": "BUY",
+    "confidence": "Medium",
+    "reasoning": "Trend Following Signal"
+  }
+}

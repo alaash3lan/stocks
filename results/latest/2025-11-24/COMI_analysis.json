@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-24",
+    "analysis_time": "00:20:43",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "COMI",
+    "current_price": 106.55,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No reversal patterns found"
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No continuation patterns found"
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "BUY",
+      "indicators": {
+        "ma_10": 104.758,
+        "ma_20": 99.791,
+        "adx": 34.708748311056986
+      },
+      "recommendation": {
+        "action": "BUY",
+        "target": "OPEN",
+        "stop_loss": 99.79,
+        "reasoning": "Price > 10MA > 20MA with strong ADX"
+      }
+    }
+  },
+  "volume_analysis": {
+    "volume_spike": false,
+    "explanation": "Normal volume"
+  },
+  "final_consensus": {
+    "signal": "BUY",
+    "confidence": "Medium",
+    "reasoning": "Trend Following Signal"
+  }
+}

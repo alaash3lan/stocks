@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Analyzer | Peter Brandt Methodology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Market<span class="highlight">Analyzer</span></span>
+        </div>
+        <nav>
+          <a href="#" class="active" onclick="showSection('dashboard')"
+            ><i class="fa-solid fa-grid-2"></i> Dashboard</a
+          >
+          <a href="#" onclick="showSection('islamic')"
+            ><i class="fa-solid fa-moon"></i> Islamic List</a
+          >
+          <a href="#" onclick="showSection('scanner')"
+            ><i class="fa-solid fa-radar"></i> Scanner Controls</a
+          >
+        </nav>
+
+        <div class="control-panel" style="margin-top: 2rem; padding: 0 1rem">
+          <h4
+            style="
+              color: var(--text-secondary);
+              font-size: 0.8rem;
+              margin-bottom: 1rem;
+              text-transform: uppercase;
+            "
+          >
+            Actions
+          </h4>
+          <button class="action-btn" onclick="runAction('run_scan')">
+            <i class="fa-solid fa-globe"></i> Full Market Scan
+          </button>
+          <button class="action-btn" onclick="runAction('run_islamic_scan')">
+            <i class="fa-solid fa-mosque"></i> Islamic Scan
+          </button>
+          <button
+            class="action-btn"
+            onclick="runAction('generate_islamic_list')"
+          >
+            <i class="fa-solid fa-list-check"></i> Update Islamic List
+          </button>
+        </div>
+        <div class="status-card">
+          <div class="status-indicator online"></div>
+          <span>System Online</span>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header>
+          <div class="search-bar">
+            <i class="fa-solid fa-search"></i>
+            <input
+              type="text"
+              id="stockSearch"
+              placeholder="Search stock (e.g. COMI, ABUK)..."
+            />
+            <button onclick="searchStock()">Analyze</button>
+          </div>
+          <div class="user-profile">
+            <span>Peter Brandt Mode</span>
+            <img
+              src="https://ui-avatars.com/api/?name=PB&background=10b981&color=fff"
+              alt="User"
+            />
+          </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+          <div class="hero-card">
+            <div class="hero-text">
+              <h1>Market Overview</h1>
+              <p>Weekly Timeframe Analysis • Classical Patterns</p>
+            </div>
+            <div class="hero-stats" id="marketStats">
+              <div class="stat">
+                <span class="label">Strong Buy</span>
+                <span class="value highlight-green" id="countStrongBuy">-</span>
+              </div>
+              <div class="stat">
+                <span class="label">Buy</span>
+                <span class="value highlight-blue" id="countBuy">-</span>
+              </div>
+              <div class="stat">
+                <span class="label">Neutral</span>
+                <span class="value" id="countNeutral">-</span>
+              </div>
+            </div>
+          </div>
+
+          <h2>🔥 Top Picks (Strong Buy)</h2>
+          <div class="cards-grid" id="topPicksGrid">
+            <!-- Cards injected via JS -->
+            <div class="loading-spinner">
+              <i class="fa-solid fa-circle-notch fa-spin"></i> Loading...
+            </div>
+          </div>
+        </section>
+
+        <!-- Stock Detail Section (Hidden by default) -->
+        <section id="stockDetail" class="content-section hidden">
+          <button class="back-btn" onclick="showSection('dashboard')">
+            <i class="fa-solid fa-arrow-left"></i> Back
+          </button>
+          <div id="stockContent">
+            <!-- Injected via JS -->
+          </div>
+        </section>
+
+        <!-- Islamic List Section -->
+        <section id="islamic" class="content-section hidden">
+          <h2>☪️ Shariah Compliant Stocks</h2>
+          <div class="table-container">
+            <table id="islamicTable">
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Name</th>
+                  <th>Sector</th>
+                  <th>Debt Ratio</th>
+                  <th>Market Cap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+  </body>
+</html>

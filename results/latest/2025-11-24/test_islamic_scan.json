@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "scan_date": "2025-11-24",
+    "scan_time": "00:23:06",
+    "timeframe": "Weekly",
+    "total_stocks_scanned": 3
+  },
+  "summary": {
+    "strong_buy_signals": 1,
+    "buy_signals": 1,
+    "neutral": 1,
+    "total_analyzed": 3
+  },
+  "top_picks": [
+    {
+      "rank": 1,
+      "symbol": "EGX:ALCN",
+      "price": 25.89,
+      "signal": "STRONG BUY",
+      "primary_reason": "Ascending Triangle",
+      "target": 28.0,
+      "stop_loss": 20.58
+    }
+  ],
+  "detailed_results": [
+    {
+      "symbol": "EGX:ADCI",
+      "price": 213.58,
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Trend"
+      ],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:AIFI",
+      "price": 2.3,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": true
+    },
+    {
+      "symbol": "EGX:ALCN",
+      "price": 25.89,
+      "signal": "STRONG BUY",
+      "strategies_triggered": [
+        "Continuation",
+        "Trend"
+      ],
+      "volume_spike": true
+    }
+  ]
+}

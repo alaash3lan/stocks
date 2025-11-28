@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-23",
+    "analysis_time": "11:17:52",
+    "timeframe": "Weekly",
+    "methodology": "Peter Brandt Classical Analysis"
+  },
+  "stock": {
+    "symbol": "EGX:SCTS",
+    "current_price": 281.0,
+    "currency": "EGP"
+  },
+  "patterns_detected": [],
+  "trendline_analysis": {
+    "status": "No major trendline breakouts detected",
+    "explanation": "Price respecting current trendlines"
+  },
+  "volume_analysis": {
+    "volume_spike": true,
+    "explanation": "Strong volume confirmation (1.5x+ above average)"
+  },
+  "risk_management": {},
+  "recommendation": {
+    "signal": "NEUTRAL",
+    "reasoning": "No clear classical patterns detected at this time",
+    "confidence": "N/A",
+    "time_horizon": "Wait for pattern formation"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-24",
+    "analysis_time": "00:22:37",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "ALCN",
+    "current_price": 25.89,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No reversal patterns found"
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "BUY",
+      "patterns_detected": [
+        {
+          "pattern": "Ascending Triangle",
+          "quality": "High",
+          "breakout": true,
+          "target": 28.0,
+          "stop_loss": 20.58
+        }
+      ],
+      "recommendation": {
+        "action": "BUY",
+        "reasoning": "Confirmed Ascending Triangle breakout",
+        "target": 28.0,
+        "stop_loss": 20.58
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "BUY",
+      "indicators": {
+        "ma_10": 22.329,
+        "ma_20": 22.057,
+        "adx": 14.972455028053094
+      },
+      "recommendation": {
+        "action": "BUY",
+        "target": "OPEN",
+        "stop_loss": 22.06,
+        "reasoning": "Price > 10MA > 20MA with strong ADX"
+      }
+    }
+  },
+  "volume_analysis": {
+    "volume_spike": true,
+    "explanation": "Strong volume confirmation (1.5x+ above average)"
+  },
+  "final_consensus": {
+    "signal": "STRONG BUY",
+    "confidence": "High",
+    "reasoning": "Confluence of multiple strategies"
+  }
+}

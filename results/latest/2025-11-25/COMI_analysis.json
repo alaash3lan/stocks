@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-25",
+    "analysis_time": "23:06:11",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "COMI",
+    "current_price": 107.84,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "BUY",
+      "patterns_detected": [
+        {
+          "pattern": "Rectangle (Bullish)",
+          "quality": "Medium",
+          "breakout": true,
+          "target": 144.3,
+          "stop_loss": 70.0
+        }
+      ],
+      "recommendation": {
+        "action": "BUY",
+        "reasoning": "Confirmed Rectangle (Bullish) breakout",
+        "target": 144.3,
+        "stop_loss": 70.0
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No continuation patterns found"
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "BUY",
+      "indicators": {
+        "strategy": "Trend Following",
+        "signal": "BUY",
+        "quality": "High",
+        "indicators": {
+          "ma_10": 105.84200000000001,
+          "ma_20": 100.977,
+          "ma_50": 88.11220000000002,
+          "adx": 34.178864264567466,
+          "plus_di": 29.72166584691712,
+          "minus_di": 16.977334964012815
+        },
+        "target": "OPEN",
+        "stop": 88.11220000000002
+      },
+      "recommendation": {
+        "action": "BUY",
+        "target": "OPEN",
+        "stop_loss": 88.11,
+        "reasoning": "Price > 10MA > 20MA > 50MA with strong ADX"
+      }
+    }
+  },
+  "advanced_indicators": {
+    "obv_divergence": null,
+    "atr": {
+      "atr": 3.905480406508965,
+      "stop_loss": 100.02903918698208,
+      "target": 123.46192162603586
+    },
+    "bollinger_squeeze": null
+  },
+  "volume_analysis": {
+    "volume_spike": false,
+    "explanation": "Normal volume"
+  },
+  "final_consensus": {
+    "signal": "STRONG BUY",
+    "confidence": "High",
+    "reasoning": "Confluence of multiple strategies"
+  }
+}

@@ -77,3 +77,31 @@ For a precise mapping of the JSON keys to their human-readable descriptions, ref
 - **Currency**: Most monetary values are in EGP (Egyptian Pounds), unless otherwise noted.
 - **Timeframe**: The data represents a snapshot at the time of crawling.
 - **Suffixes**: Some keys have suffixes like `_1`, `_2` (e.g., `Performance`, `Performance_1`). These represent different time intervals as defined in `columns.json`.
+
+### Understanding NULL Values
+
+Many fields in `stocks_data.json` contain `null` values. This is **normal** and has specific meanings:
+
+#### Why NULL Values Exist
+
+1. **Data Unavailability:** TradingView doesn't have complete financial data for every EGX company, especially smaller or less liquid stocks.
+2. **Negative Earnings:** Ratios like `PriceToEarnings` are mathematically undefined for companies with negative earnings (losses).
+3. **Reporting Delays:** Companies may not have reported their latest quarterly results yet.
+4. **No Debt:** `CashToDebt` will be `null` if a company has zero debt (since division by zero is undefined).
+
+#### How to Interpret NULL Values
+
+| Field                       | NULL Meaning                           | Action                                     |
+| --------------------------- | -------------------------------------- | ------------------------------------------ |
+| `PriceToEarnings`           | Company is unprofitable (losing money) | ⚠️ Caution - investigate why               |
+| `TotalRevenue`, `NetIncome` | Data not reported or unavailable       | ⚠️ Skip or wait for data                   |
+| `CashToDebt`                | Company has zero debt                  | ✅ Good sign (debt-free)                   |
+| `DividendsYield` = 0        | Company doesn't pay dividends          | ℹ️ Neutral (growth stocks often don't pay) |
+| `EpsDiluted`                | No earnings data                       | ⚠️ Cannot calculate valuation              |
+
+#### Critical Rules
+
+- **DO NOT treat `null` as `0`** - they have different meanings.
+- **`null` in P/E usually means losses** (bad signal).
+- **`null` in Revenue/Assets usually means missing data** (unknown, not zero).
+- **For Shariah screening:** Stocks with insufficient data (`null` market cap or debt) are marked as **"⚠️ INSUFFICIENT DATA"** and should be avoided.
