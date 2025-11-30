@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-30",
+    "analysis_time": "08:41:24",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "MEPA",
+    "current_price": 1.71,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "BUY",
+      "patterns_detected": [
+        {
+          "pattern": "Rectangle (Bullish)",
+          "quality": "High",
+          "breakout": true,
+          "target": 1.78,
+          "stop_loss": 0.82
+        }
+      ],
+      "recommendation": {
+        "action": "BUY",
+        "reasoning": "Confirmed Rectangle (Bullish) breakout",
+        "target": 1.78,
+        "stop_loss": 0.82
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No continuation patterns found"
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "BUY",
+      "indicators": {
+        "strategy": "Trend Following",
+        "signal": "BUY",
+        "quality": "High",
+        "indicators": {
+          "ma_10": 1.59,
+          "ma_20": 1.4220000000000002,
+          "ma_50": 1.3020000000000003,
+          "adx": 37.14787620428169,
+          "plus_di": 33.89466207058373,
+          "minus_di": 6.902336998168401
+        },
+        "target": "OPEN",
+        "stop": 1.3020000000000003
+      },
+      "recommendation": {
+        "action": "BUY",
+        "target": "OPEN",
+        "stop_loss": 1.3,
+        "reasoning": "Price > 10MA > 20MA > 50MA with strong ADX"
+      }
+    }
+  },
+  "advanced_indicators": {
+    "obv_divergence": null,
+    "atr": {
+      "atr": 0.14257324908342273,
+      "stop_loss": 1.4248535018331545,
+      "target": 2.280292996333691
+    },
+    "bollinger_squeeze": null
+  },
+  "volume_analysis": {
+    "volume_spike": false,
+    "explanation": "Normal volume"
+  },
+  "final_consensus": {
+    "signal": "STRONG BUY",
+    "confidence": "High",
+    "reasoning": "Confluence of multiple strategies"
+  }
+}

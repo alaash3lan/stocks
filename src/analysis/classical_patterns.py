@@ -347,25 +347,25 @@ class PatternRecognizer:
         """
         troughs = self.find_troughs(order=5)
         if len(troughs) < 2: return None
-        
+
         t2_idx = troughs[-1]
         t1_idx = troughs[-2]
-        
+
         # Duration Check
         if (t2_idx - t1_idx) < MIN_PATTERN_DURATION: return None
-        
+
         low1 = self.lows[t1_idx]
         low2 = self.lows[t2_idx]
-        
+
         # Horizontal Check (Brandt: Bottoms must be level)
         if not self.is_horizontal(low1, low2, tolerance=0.03): return None
-        
+
         # Find peak in between
         peak_idx = np.argmax(self.highs[t1_idx:t2_idx]) + t1_idx
         peak_price = self.highs[peak_idx]
-        
+
         current_price = self.closes[-1]
-        
+
         # Breakout check
         if current_price > peak_price and current_price < (peak_price * 1.2):
              return {
@@ -375,7 +375,181 @@ class PatternRecognizer:
                 'target': peak_price + (peak_price - low1),
                 'stop': low2
             }
-            
+
+        return None
+
+    def detect_double_top(self):
+        """
+        Detects Double Top (M pattern) - Bearish Reversal.
+        Criteria:
+        1. Two distinct peaks at similar level (Horizontal)
+        2. Trough in between
+        3. Min duration: 12 weeks
+        4. Breakdown below support (trough)
+        """
+        peaks = self.find_peaks(order=5)
+        if len(peaks) < 2: return None
+
+        p2_idx = peaks[-1]
+        p1_idx = peaks[-2]
+
+        # Duration Check (Brandt: patterns need time to build)
+        if (p2_idx - p1_idx) < MIN_PATTERN_DURATION: return None
+
+        high1 = self.highs[p1_idx]
+        high2 = self.highs[p2_idx]
+
+        # Horizontal Check (Brandt: Tops must be level)
+        if not self.is_horizontal(high1, high2, tolerance=0.03): return None
+
+        # Find trough (support) in between
+        trough_idx = np.argmin(self.lows[p1_idx:p2_idx]) + p1_idx
+        trough_price = self.lows[trough_idx]
+
+        current_price = self.closes[-1]
+
+        # Breakdown check (bearish breakdown below support)
+        if current_price < trough_price and current_price > (trough_price * 0.8):
+             return {
+                'pattern': 'Double Top (Bearish)',
+                'quality': 'High',
+                'breakout': True,
+                'target': trough_price - (high1 - trough_price),
+                'stop': high2
+            }
+
+        return None
+
+    def detect_rounding_bottom(self):
+        """
+        Detects Rounding Bottom (Bowl/Saucer pattern) - Bullish Reversal.
+        Criteria:
+        1. Smooth U-shaped or bowl-shaped bottom
+        2. Gradual decline then gradual rise
+        3. No sharp V-bottom (differentiate from double bottom)
+        4. Min duration: 12-20 weeks (60-100 bars)
+        5. Volume: declining during formation, increasing on breakout
+        """
+        # Minimum data requirement
+        min_duration = MIN_PATTERN_DURATION
+        max_duration = 100
+
+        if len(self.df) < min_duration: return None
+
+        # Look back for pattern formation
+        lookback = min(max_duration, len(self.df))
+        recent_data = self.df.iloc[-lookback:]
+
+        # Find the lowest point (bottom of the bowl)
+        bottom_idx = np.argmin(recent_data['low'].values)
+
+        # Need enough data on both sides of the bottom
+        if bottom_idx < 20 or (len(recent_data) - bottom_idx) < 20:
+            return None
+
+        # Get left side (decline) and right side (rise)
+        left_side = recent_data.iloc[:bottom_idx]
+        right_side = recent_data.iloc[bottom_idx:]
+
+        # Duration check
+        if len(left_side) < 20 or len(right_side) < 20:
+            return None
+
+        # Calculate smoothness using rolling mean
+        # A rounding bottom should have a smooth curve, not sharp V
+        window = 5
+        smoothed_lows = recent_data['low'].rolling(window=window).mean()
+
+        # Check for gradual decline on left side
+        left_smoothed = smoothed_lows.iloc[:bottom_idx].dropna()
+        if len(left_smoothed) < 10: return None
+
+        # Left side should be generally declining (but smoothly)
+        left_slope = (left_smoothed.iloc[-1] - left_smoothed.iloc[0]) / len(left_smoothed)
+        if left_slope > 0: return None  # Not declining
+
+        # Check for gradual rise on right side
+        right_smoothed = smoothed_lows.iloc[bottom_idx:].dropna()
+        if len(right_smoothed) < 10: return None
+
+        # Right side should be generally rising
+        right_slope = (right_smoothed.iloc[-1] - right_smoothed.iloc[0]) / len(right_smoothed)
+        if right_slope < 0: return None  # Not rising
+
+        # Check smoothness: variance in slope changes should be low
+        # Calculate first derivative (rate of change) for smoothness
+        left_changes = left_smoothed.diff().dropna()
+        right_changes = right_smoothed.diff().dropna()
+
+        # A smooth curve has consistent rate of change
+        # Sharp V-bottom would have high variance in changes
+        left_variance = left_changes.var() if len(left_changes) > 0 else float('inf')
+        right_variance = right_changes.var() if len(right_changes) > 0 else float('inf')
+
+        # Get price scale for relative variance
+        avg_price = recent_data['low'].mean()
+        relative_left_var = left_variance / (avg_price ** 2) if avg_price > 0 else float('inf')
+        relative_right_var = right_variance / (avg_price ** 2) if avg_price > 0 else float('inf')
+
+        # Reject if too much variance (sharp changes indicate V-bottom, not rounding)
+        # Tolerance: 0.0001 (0.01% relative variance)
+        if relative_left_var > 0.0001 or relative_right_var > 0.0001:
+            return None
+
+        # Volume analysis: volume should decline during formation
+        left_vol = left_side['volume'].mean()
+        bottom_vol = recent_data['volume'].iloc[max(0, bottom_idx-5):min(len(recent_data), bottom_idx+5)].mean()
+        right_vol = right_side['volume'].mean()
+
+        # Volume at bottom should be lower than at start
+        if bottom_vol > left_vol * 0.8:
+            return None
+
+        # Find the rim (resistance level)
+        left_start_price = left_side['high'].iloc[0]
+        right_current_price = self.closes[-1]
+
+        # Rim is approximately the starting price level
+        rim_price = left_start_price
+
+        # Calculate bottom price
+        bottom_price = recent_data['low'].iloc[bottom_idx]
+
+        # Pattern depth (should be significant, at least 10%)
+        depth = (rim_price - bottom_price) / rim_price
+        if depth < 0.10: return None
+
+        current_price = self.closes[-1]
+        current_volume = self.volumes[-1]
+        avg_volume = recent_data['volume'].mean()
+
+        # Breakout above rim with volume confirmation
+        if current_price > rim_price and current_price < (rim_price * 1.15):
+            # Check for volume increase on breakout
+            volume_confirmed = current_volume > (avg_volume * 1.2)
+
+            return {
+                'pattern': 'Rounding Bottom (Bullish)',
+                'quality': 'High' if volume_confirmed else 'Medium',
+                'breakout': True,
+                'target': rim_price + (rim_price - bottom_price),
+                'stop': bottom_price,
+                'support': bottom_price,
+                'resistance': rim_price
+            }
+
+        # Pattern forming (not broken out yet)
+        if right_current_price > (rim_price * 0.85) and right_current_price < rim_price:
+            return {
+                'pattern': 'Rounding Bottom (Forming)',
+                'quality': 'Medium',
+                'breakout': False,
+                'target': rim_price + (rim_price - bottom_price),
+                'stop': bottom_price,
+                'support': bottom_price,
+                'resistance': rim_price
+            }
+
         return None
 
     def detect_rectangle(self):
@@ -475,7 +649,107 @@ class PatternRecognizer:
                 'support': range_low,
                 'resistance': range_high
             }
+        
+        # Forming (Inside the Range) - Early Warning Signal
+        # Price is still within the rectangle, but pattern is valid
+        if range_low <= current_price <= range_high:
+            return {
+                'pattern': 'Rectangle (Forming)',
+                'quality': 'Medium',
+                'breakout': False,  # Not broken yet
+                'target': range_high + height,  # Potential upside target
+                'stop': atr_stop,
+                'support': range_low,
+                'resistance': range_high
+            }
             
+        return None
+    
+    def detect_consolidation(self):
+        """
+        Detects price consolidation (tight range) with LENIENT criteria.
+        This is an early-warning signal before a strict Rectangle pattern forms.
+        
+        Criteria:
+        1. Min 2 touches on support and resistance (within 3%)
+        2. Range < 15% of current price (tighter than typical noise)
+        3. Duration: Min 8 weeks (2 months)
+        4. No volume requirement (this is just consolidation, not breakout)
+        """
+        # 1. Lookback: 30 weeks
+        lookback = 30
+        if len(self.df) < lookback: lookback = len(self.df)
+        
+        if lookback < 8: return None  # Need at least 8 weeks
+        
+        # Get recent data
+        recent_highs = self.highs[-lookback:]
+        recent_lows = self.lows[-lookback:]
+        recent_closes = self.closes[-lookback:]
+        
+        # 2. Find potential range
+        # Use top 3 highs and bottom 3 lows to define range
+        sorted_highs = sorted(recent_highs, reverse=True)
+        sorted_lows = sorted(recent_lows)
+        
+        range_high = np.mean(sorted_highs[:3])
+        range_low = np.mean(sorted_lows[:3])
+        height = range_high - range_low
+        
+        # 3. Tight Range Check (< 20% of price) - Relaxed for EGX volatility
+        if height / range_high > 0.20: return None
+        
+        # 4. Duration Check - price should have been in this range for at least 8 weeks
+        # Count how many bars are within the range
+        bars_in_range = np.sum((recent_lows >= range_low * 0.97) & (recent_highs <= range_high * 1.03))
+        if bars_in_range < 8: return None
+        
+        # 5. Touch Count (Min 2 touches within 3% tolerance - more lenient than rectangle)
+        touches_high = np.sum(recent_highs > (range_high * 0.97))
+        touches_low = np.sum(recent_lows < (range_low * 1.03))
+        
+        if touches_high < 2 or touches_low < 2: return None
+        
+        # 6. Current Position
+        current_price = self.closes[-1]
+        atr = self.calculate_atr(period=14)
+        
+        # Inside range - consolidating
+        if range_low <= current_price <= range_high:
+            return {
+                'pattern': 'Consolidation (Tight Range)',
+                'quality': 'Medium',
+                'breakout': False,
+                'target': range_high + height,  # Potential upside
+                'stop': range_low - (2 * atr),
+                'support': range_low,
+                'resistance': range_high
+            }
+        
+        # Above range - potential breakout (but without strict rectangle confirmation)
+        if current_price > range_high:
+            return {
+                'pattern': 'Consolidation (Breaking Up)',
+                'quality': 'Medium',
+                'breakout': True,
+                'target': range_high + height,
+                'stop': range_low - (2 * atr),
+                'support': range_low,
+                'resistance': range_high
+            }
+        
+        # Below range
+        if current_price < range_low:
+            return {
+                'pattern': 'Consolidation (Breaking Down)',
+                'quality': 'Low',
+                'breakout': True,
+                'target': range_low - height,
+                'stop': range_high + (2 * atr),
+                'support': range_low,
+                'resistance': range_high
+            }
+        
         return None
 
     def detect_bull_flag(self):
@@ -488,57 +762,57 @@ class PatternRecognizer:
         4. Breakout above flag resistance
         """
         if len(self.df) < 30: return None
-        
+
         # Look for strong upward movement (pole)
         lookback = min(40, len(self.df) - 10)  # Last 8 weeks max
         recent_data = self.df.iloc[-lookback:]
-        
+
         # Find the pole: Lowest point before recent highs
         pole_low_idx = np.argmin(recent_data['low'].values)
         pole_high_idx = np.argmax(recent_data['high'].values[:pole_low_idx + 15]) if pole_low_idx < len(recent_data) - 15 else np.argmax(recent_data['high'].values)
-        
+
         pole_low = recent_data['low'].iloc[pole_low_idx]
         pole_high = recent_data['high'].iloc[pole_high_idx]
         pole_gain = (pole_high - pole_low) / pole_low
-        
+
         # Pole must be at least 20% gain
         if pole_gain < 0.20: return None
-        
+
         # Flag: Data after pole high
         flag_start_idx = pole_high_idx
         if len(recent_data) - flag_start_idx < 4: return None  # Need at least 1 week (4-5 days) of flag
-        
+
         # NEW: Volume Analysis
         # Pole Volume (Avg)
         pole_vol_avg = recent_data['volume'].iloc[pole_low_idx:pole_high_idx].mean()
         # Flag Volume (Avg)
         flag_vol_avg = recent_data['volume'].iloc[flag_start_idx:].mean()
-        
+
         # Flag volume should be < 70% of pole volume (consolidation)
         if flag_vol_avg > (pole_vol_avg * 0.7): return None
 
         flag_data = recent_data.iloc[flag_start_idx:]
         flag_high = flag_data['high'].max()
         flag_low = flag_data['low'].min()
-        
+
         # NEW: Stricter Pullback Depth (Upper 50% of pole)
         pole_height = pole_high - pole_low
         max_pullback = pole_height * 0.50
         if flag_low < (pole_high - max_pullback): return None
-        
+
         flag_depth = (flag_high - flag_low) / flag_high
-        
+
         # Flag should be consolidation (5-25% range) - Relaxed for EGX
         if flag_depth < 0.05 or flag_depth > 0.25: return None
-        
+
         # Flag should be drifting down or sideways (not up too much)
         # Relaxed for strong trends: Allow up to 10% upward drift in consolidation
         flag_drift = (flag_data['close'].iloc[-1] - flag_data['close'].iloc[0]) / flag_data['close'].iloc[0]
         if flag_drift > 0.10: return None  # Flag going up too much
-        
+
         # Current price
         current_price = self.closes[-1]
-        
+
         # Breakout: price above flag high
         # Relaxed entry: Allow up to 20% above breakout point
         if current_price > flag_high and current_price < (flag_high * 1.20):
@@ -551,7 +825,83 @@ class PatternRecognizer:
                 'stop': flag_low,
                 'pole_height': measured_move
             }
-            
+
+        return None
+
+    def detect_bear_flag(self):
+        """
+        Detects Bear Flag pattern (Bearish Continuation).
+        Criteria:
+        1. Strong downward pole (at least 20% drop in 3-8 weeks)
+        2. Consolidation flag (upward retracement 5-25% from pole bottom) - Relaxed for EGX volatility
+        3. Flag duration: 1-5 weeks
+        4. Breakdown below flag support
+        """
+        if len(self.df) < 30: return None
+
+        # Look for strong downward movement (pole)
+        lookback = min(40, len(self.df) - 10)  # Last 8 weeks max
+        recent_data = self.df.iloc[-lookback:]
+
+        # Find the pole: Highest point before recent lows
+        pole_high_idx = np.argmax(recent_data['high'].values)
+        pole_low_idx = np.argmin(recent_data['low'].values[:pole_high_idx + 15]) if pole_high_idx < len(recent_data) - 15 else np.argmin(recent_data['low'].values)
+
+        pole_high = recent_data['high'].iloc[pole_high_idx]
+        pole_low = recent_data['low'].iloc[pole_low_idx]
+        pole_drop = (pole_high - pole_low) / pole_high
+
+        # Pole must be at least 20% drop
+        if pole_drop < 0.20: return None
+
+        # Flag: Data after pole low
+        flag_start_idx = pole_low_idx
+        if len(recent_data) - flag_start_idx < 4: return None  # Need at least 1 week of flag
+
+        # Volume Analysis
+        # Pole Volume (Avg)
+        pole_vol_avg = recent_data['volume'].iloc[pole_high_idx:pole_low_idx].mean()
+        # Flag Volume (Avg)
+        flag_vol_avg = recent_data['volume'].iloc[flag_start_idx:].mean()
+
+        # Flag volume should be < 70% of pole volume (consolidation)
+        if flag_vol_avg > (pole_vol_avg * 0.7): return None
+
+        flag_data = recent_data.iloc[flag_start_idx:]
+        flag_high = flag_data['high'].max()
+        flag_low = flag_data['low'].min()
+
+        # Stricter Retracement Depth (Lower 50% of pole)
+        pole_height = pole_high - pole_low
+        max_retracement = pole_height * 0.50
+        if flag_high > (pole_low + max_retracement): return None
+
+        flag_depth = (flag_high - flag_low) / flag_high
+
+        # Flag should be consolidation (5-25% range) - Relaxed for EGX
+        if flag_depth < 0.05 or flag_depth > 0.25: return None
+
+        # Flag should be drifting up or sideways (not down too much)
+        # Allow up to 10% downward drift in consolidation
+        flag_drift = (flag_data['close'].iloc[-1] - flag_data['close'].iloc[0]) / flag_data['close'].iloc[0]
+        if flag_drift < -0.10: return None  # Flag going down too much
+
+        # Current price
+        current_price = self.closes[-1]
+
+        # Breakdown: price below flag low
+        # Allow up to 20% below breakdown point
+        if current_price < flag_low and current_price > (flag_low * 0.80):
+            measured_move = pole_high - pole_low
+            return {
+                'pattern': 'Bear Flag (Bearish)',
+                'quality': 'High' if flag_depth < 0.15 else 'Medium',
+                'breakout': True,
+                'target': current_price - measured_move,
+                'stop': flag_high,
+                'pole_height': measured_move
+            }
+
         return None
 
     def detect_pennant(self):
@@ -794,6 +1144,133 @@ class PatternRecognizer:
             'resistance': resistance
         }
 
+    def detect_rising_wedge(self):
+        """
+        Detects Rising Wedge (Bearish Reversal/Continuation).
+        Criteria:
+        1. Both support and resistance trending upward
+        2. Lines converging (support rising faster than resistance)
+        3. Min 4 touch points (2 per trendline)
+        4. Min duration: 12 weeks
+        5. Bearish breakdown below support
+        """
+        peaks = self.find_peaks(order=5)
+        troughs = self.find_troughs(order=5)
+
+        if len(peaks) < 3 or len(troughs) < 3: return None
+
+        # Check for Higher Highs (Rising Resistance)
+        last_peaks = peaks[-3:]
+        p_prices = self.highs[last_peaks]
+        if not (p_prices[0] < p_prices[1] < p_prices[2]): return None
+
+        # Check for Higher Lows (Rising Support, but rising faster)
+        last_troughs = troughs[-3:]
+        t_prices = self.lows[last_troughs]
+        if not (t_prices[0] < t_prices[1] < t_prices[2]): return None
+
+        # Duration Check
+        if (last_peaks[-1] - last_peaks[0]) < MIN_PATTERN_DURATION: return None
+
+        # Calculate slopes to ensure support is rising faster (converging)
+        # Support slope
+        support_slope = (t_prices[-1] - t_prices[0]) / (last_troughs[-1] - last_troughs[0])
+        # Resistance slope
+        resistance_slope = (p_prices[-1] - p_prices[0]) / (last_peaks[-1] - last_peaks[0])
+
+        # For a rising wedge, support should rise faster than resistance (converging)
+        if support_slope <= resistance_slope: return None
+
+        # Check that lines are actually converging (getting closer)
+        initial_gap = p_prices[0] - t_prices[0]
+        final_gap = p_prices[-1] - t_prices[-1]
+        if final_gap >= initial_gap: return None  # Not converging
+
+        current_price = self.closes[-1]
+        support = t_prices[-1]
+        resistance = p_prices[-1]
+
+        # Pattern Height (widest point for target)
+        height = p_prices[0] - t_prices[0]
+
+        # Bearish Breakdown below support
+        if current_price < support and current_price > (support * 0.80):
+            return {
+                'pattern': 'Rising Wedge (Bearish)',
+                'quality': 'High',
+                'breakout': True,
+                'target': support - height,
+                'stop': resistance,
+                'support': support,
+                'resistance': resistance
+            }
+
+        return None
+
+    def detect_falling_wedge(self):
+        """
+        Detects Falling Wedge (Bullish Reversal/Continuation).
+        Criteria:
+        1. Both support and resistance trending downward
+        2. Lines converging (resistance falling faster than support)
+        3. Min 4 touch points (2 per trendline)
+        4. Min duration: 12 weeks
+        5. Bullish breakout above resistance
+        """
+        peaks = self.find_peaks(order=5)
+        troughs = self.find_troughs(order=5)
+
+        if len(peaks) < 3 or len(troughs) < 3: return None
+
+        # Check for Lower Highs (Falling Resistance)
+        last_peaks = peaks[-3:]
+        p_prices = self.highs[last_peaks]
+        if not (p_prices[0] > p_prices[1] > p_prices[2]): return None
+
+        # Check for Lower Lows (Falling Support)
+        last_troughs = troughs[-3:]
+        t_prices = self.lows[last_troughs]
+        if not (t_prices[0] > t_prices[1] > t_prices[2]): return None
+
+        # Duration Check
+        if (last_peaks[-1] - last_peaks[0]) < MIN_PATTERN_DURATION: return None
+
+        # Calculate slopes to ensure resistance is falling faster (converging)
+        # Support slope (should be negative)
+        support_slope = (t_prices[-1] - t_prices[0]) / (last_troughs[-1] - last_troughs[0])
+        # Resistance slope (should be more negative)
+        resistance_slope = (p_prices[-1] - p_prices[0]) / (last_peaks[-1] - last_peaks[0])
+
+        # For a falling wedge, resistance should fall faster than support (converging)
+        # Both slopes are negative, so resistance_slope should be more negative
+        if resistance_slope >= support_slope: return None
+
+        # Check that lines are actually converging (getting closer)
+        initial_gap = p_prices[0] - t_prices[0]
+        final_gap = p_prices[-1] - t_prices[-1]
+        if final_gap >= initial_gap: return None  # Not converging
+
+        current_price = self.closes[-1]
+        support = t_prices[-1]
+        resistance = p_prices[-1]
+
+        # Pattern Height (widest point for target)
+        height = p_prices[0] - t_prices[0]
+
+        # Bullish Breakout above resistance
+        if current_price > resistance and current_price < (resistance * 1.20):
+            return {
+                'pattern': 'Falling Wedge (Bullish)',
+                'quality': 'High',
+                'breakout': True,
+                'target': resistance + height,
+                'stop': support,
+                'support': support,
+                'resistance': resistance
+            }
+
+        return None
+
     def detect_obv_divergence(self):
         """
         Detect bullish/bearish divergence using OBV.
@@ -919,18 +1396,172 @@ class PatternRecognizer:
             return True
         return False
 
+    def detect_momentum_breakout(self):
+        """
+        Detects Momentum Breakout pattern.
+        Criteria:
+        1. Accumulation: Tight range (<6%) for 20-50 bars with declining volume
+        2. Volume Explosion: Current volume > 3x avg(20)
+        3. Breakout Candle: Strong body (>3%), small upper wick (<30%)
+        4. Momentum: 5%+ follow-through with higher lows
+        """
+        if len(self.df) < 60:
+            return None
+        
+        # 1. Detect Accumulation Phase
+        # Search for a tight consolidation period within the last 20 bars
+        # We need at least 8 bars where range is < 10%
+        
+        lookback_period = 20
+        min_accumulation_bars = 8
+        
+        recent_history = self.df.iloc[-(lookback_period+5):-3] # Look back 20 bars, excluding last 3
+        
+        accumulation_found = False
+        acc_high = 0
+        acc_low = 0
+        
+        # Sliding window search for consolidation
+        for i in range(len(recent_history) - min_accumulation_bars + 1):
+            window = recent_history.iloc[i : i + min_accumulation_bars]
+            
+            w_high = window['high'].max()
+            w_low = window['low'].min()
+            w_range = (w_high - w_low) / w_low
+            
+            if w_range < 0.12: # Allow up to 12% range for weekly volatility
+                accumulation_found = True
+                acc_high = w_high
+                acc_low = w_low
+                acc_range = w_range # Assign for later use
+                accumulation_window = window # Assign for later use
+                # Get start location for historical volume check
+                acc_start_loc = self.df.index.get_loc(window.index[0])
+                break
+        
+        if not accumulation_found:
+            return None
+        
+        # Volume should be declining during accumulation
+        acc_avg_volume = accumulation_window['volume'].mean()
+        # Look back 100 bars before accumulation starts
+        hist_start = max(0, acc_start_loc - 100)
+        historical_avg_volume = self.df.iloc[hist_start:acc_start_loc]['volume'].mean() if acc_start_loc > 20 else acc_avg_volume * 1.5
+        
+        # Volume should be lower during accumulation than historical
+        # Relaxed check: allow if it's not significantly higher (e.g. < 1.2x)
+        if acc_avg_volume >= historical_avg_volume * 1.2:
+            return None
+        
+        # 2. Volume Explosion (current or recent bar)
+        recent_bars = self.df.iloc[-5:]  # Check last 5 bars for breakout
+        avg_volume_20 = self.df['volume'].iloc[-25:-5].mean()
+        
+        # Find the breakout bar (highest volume in last 5 bars)
+        volume_spike_idx = recent_bars['volume'].idxmax()
+        breakout_idx = self.df.index.get_loc(volume_spike_idx)
+        
+        breakout_volume = self.df['volume'].iloc[breakout_idx]
+        volume_ratio = breakout_volume / avg_volume_20 if avg_volume_20 > 0 else 0
+        
+        if volume_ratio < 3.0:
+            return None
+        
+        # 3. Breakout Candle Validation
+        breakout_open = self.df['open'].iloc[breakout_idx]
+        breakout_close = self.df['close'].iloc[breakout_idx]
+        breakout_high = self.df['high'].iloc[breakout_idx]
+        breakout_low = self.df['low'].iloc[breakout_idx]
+        
+        # Must be bullish candle
+        if breakout_close <= breakout_open:
+            return None
+        
+        # Strong body (>3% gain)
+        body_pct = (breakout_close - breakout_open) / breakout_open
+        if body_pct < 0.03:
+            return None
+        
+        # Small upper wick (<30% of candle range)
+        candle_range = breakout_high - breakout_low
+        if candle_range == 0:
+            return None
+        upper_wick = breakout_high - breakout_close
+        upper_wick_ratio = upper_wick / candle_range
+        if upper_wick_ratio > 0.30:
+            return None
+        
+        # Must break above resistance (accumulation high)
+        if breakout_close <= acc_high:
+            return None
+        
+        # 4. Momentum Continuation (check bars after breakout)
+        current_idx = len(self.df) - 1
+        bars_since_breakout = current_idx - breakout_idx
+        
+        if bars_since_breakout < 1:
+            # Breakout just happened, no follow-through yet
+            return {
+                'pattern': 'Momentum Breakout (Fresh)',
+                'quality': 'High',
+                'breakout': True,
+                'target': breakout_close + (acc_range * breakout_close * 2),  # 2x accumulation range
+                'stop': breakout_low - self.calculate_atr(14),
+                'resistance': acc_high,
+                'support': acc_low
+            }
+        
+        # Check for momentum continuation (5%+ gain with higher lows)
+        current_price = self.closes[-1]
+        impulse_gain = (current_price - breakout_close) / breakout_close
+        
+        # Check for higher lows (no rejection)
+        post_breakout_low = self.df['low'].iloc[breakout_idx+1:].min()
+        higher_low = post_breakout_low > breakout_low
+        
+        # Strong momentum: 5%+ follow-through
+        if impulse_gain >= 0.05 and higher_low:
+            return {
+                'pattern': 'Momentum Breakout (Confirmed)',
+                'quality': 'High',
+                'breakout': True,
+                'target': breakout_close + (acc_range * breakout_close * 2),
+                'stop': post_breakout_low - self.calculate_atr(14),
+                'resistance': acc_high,
+                'support': acc_low
+            }
+        
+        # Weak follow-through but no rejection yet
+        if higher_low and bars_since_breakout <= 5:
+            return {
+                'pattern': 'Momentum Breakout (In Progress)',
+                'quality': 'Medium',
+                'breakout': True,
+                'target': breakout_close + (acc_range * breakout_close * 2),
+                'stop': breakout_low - self.calculate_atr(14),
+                'resistance': acc_high,
+                'support': acc_low
+            }
+        
+        return None
+
     def analyze_classic(self):
         """Run all classic (reversal + triangle) pattern checks."""
         patterns = [
             self.detect_cup_with_handle(),
             self.detect_head_and_shoulders(),
-            self.detect_inverse_head_and_shoulders(), # NEW
+            self.detect_inverse_head_and_shoulders(),
             self.detect_double_bottom(),
+            self.detect_double_top(),              # NEW: Bearish reversal
+            self.detect_rounding_bottom(),         # NEW: Bullish reversal
             self.detect_rectangle(),
-            self.detect_descending_triangle(),    # NEW
-            self.detect_symmetrical_triangle()    # NEW
+            self.detect_consolidation(),           # NEW: Early warning for range-bound trading
+            self.detect_descending_triangle(),
+            self.detect_symmetrical_triangle(),
+            self.detect_rising_wedge(),            # NEW: Bearish reversal/continuation
+            self.detect_falling_wedge()            # NEW: Bullish reversal/continuation
         ]
-        
+
         # Filter None
         valid_patterns = [p for p in patterns if p is not None]
         return valid_patterns
@@ -938,16 +1569,22 @@ class PatternRecognizer:
     def analyze_continuation(self):
         """Run all continuation (trend-following) pattern checks."""
         patterns = []
-        
-        flag = self.detect_bull_flag()
-        if flag: patterns.append(flag)
-        
+
+        bull_flag = self.detect_bull_flag()
+        if bull_flag: patterns.append(bull_flag)
+
+        bear_flag = self.detect_bear_flag()       # NEW: Bearish continuation
+        if bear_flag: patterns.append(bear_flag)
+
         pennant = self.detect_pennant()
         if pennant: patterns.append(pennant)
-        
+
         triangle = self.detect_ascending_triangle()
         if triangle: patterns.append(triangle)
-        
+
+        momentum = self.detect_momentum_breakout()
+        if momentum: patterns.append(momentum)
+
         return patterns
 
     def analyze_all(self):

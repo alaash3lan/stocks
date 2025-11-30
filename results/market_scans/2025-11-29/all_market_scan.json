@@ -1,19 +1,46 @@
 {
   "metadata": {
-    "scan_date": "2025-11-28",
-    "scan_time": "19:11:13",
+    "scan_date": "2025-11-29",
+    "scan_time": "17:20:17",
     "timeframe": "Weekly",
-    "total_stocks_scanned": 227
+    "total_stocks_scanned": 229
   },
   "summary": {
-    "strong_buy_signals": 4,
-    "buy_signals": 70,
-    "neutral": 153,
-    "total_analyzed": 227
+    "strong_buy_signals": 11,
+    "buy_signals": 66,
+    "neutral": 152,
+    "total_analyzed": 229
   },
   "top_picks": [
     {
       "rank": 1,
+      "symbol": "EGX:EIUD",
+      "price": 0.44,
+      "signal": "STRONG BUY",
+      "primary_reason": "Momentum Breakout (In Progress)",
+      "target": 0.55,
+      "stop_loss": 0.32
+    },
+    {
+      "rank": 2,
+      "symbol": "EGX:HDBK",
+      "price": 89.9,
+      "signal": "STRONG BUY",
+      "primary_reason": "Momentum Breakout (In Progress)",
+      "target": 106.35,
+      "stop_loss": 80.72
+    },
+    {
+      "rank": 3,
+      "symbol": "EGX:IEEC",
+      "price": 0.39,
+      "signal": "STRONG BUY",
+      "primary_reason": "Momentum Breakout (In Progress)",
+      "target": 0.51,
+      "stop_loss": 0.32
+    },
+    {
+      "rank": 4,
       "symbol": "EGX:MCRO",
       "price": 1.3,
       "signal": "STRONG BUY",
@@ -22,7 +49,7 @@
       "stop_loss": 0.42
     },
     {
-      "rank": 2,
+      "rank": 5,
       "symbol": "EGX:MEPA",
       "price": 1.71,
       "signal": "STRONG BUY",
@@ -31,7 +58,7 @@
       "stop_loss": 0.82
     },
     {
-      "rank": 3,
+      "rank": 6,
       "symbol": "EGX:MISR",
       "price": 5.78,
       "signal": "STRONG BUY",
@@ -40,7 +67,34 @@
       "stop_loss": 4.99
     },
     {
-      "rank": 4,
+      "rank": 7,
+      "symbol": "EGX:MMAT",
+      "price": 2.92,
+      "signal": "STRONG BUY",
+      "primary_reason": "Momentum Breakout (In Progress)",
+      "target": 3.49,
+      "stop_loss": 2.52
+    },
+    {
+      "rank": 8,
+      "symbol": "EGX:QNBE",
+      "price": 39.61,
+      "signal": "STRONG BUY",
+      "primary_reason": "Momentum Breakout (In Progress)",
+      "target": 52.06,
+      "stop_loss": 31.56
+    },
+    {
+      "rank": 9,
+      "symbol": "EGX:SAUD",
+      "price": 15.0,
+      "signal": "STRONG BUY",
+      "primary_reason": "Momentum Breakout (In Progress)",
+      "target": 19.45,
+      "stop_loss": 13.37
+    },
+    {
+      "rank": 10,
       "symbol": "EGX:SDTI",
       "price": 23.5,
       "signal": "STRONG BUY",
@@ -183,8 +237,10 @@
     {
       "symbol": "EGX:ALCN",
       "price": 24.01,
-      "signal": "NEUTRAL",
-      "strategies_triggered": [],
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Continuation"
+      ],
       "volume_spike": true
     },
     {
@@ -702,8 +758,9 @@
     {
       "symbol": "EGX:EIUD",
       "price": 0.44,
-      "signal": "BUY",
+      "signal": "STRONG BUY",
       "strategies_triggered": [
+        "Continuation",
         "Trend"
       ],
       "volume_spike": false
@@ -959,8 +1016,9 @@
     {
       "symbol": "EGX:HDBK",
       "price": 89.9,
-      "signal": "BUY",
+      "signal": "STRONG BUY",
       "strategies_triggered": [
+        "Continuation",
         "Trend"
       ],
       "volume_spike": false
@@ -968,8 +1026,10 @@
     {
       "symbol": "EGX:HELI",
       "price": 3.55,
-      "signal": "NEUTRAL",
-      "strategies_triggered": [],
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Continuation"
+      ],
       "volume_spike": false
     },
     {
@@ -1028,8 +1088,9 @@
     {
       "symbol": "EGX:IEEC",
       "price": 0.39,
-      "signal": "BUY",
+      "signal": "STRONG BUY",
       "strategies_triggered": [
+        "Continuation",
         "Trend"
       ],
       "volume_spike": true
@@ -1044,6 +1105,13 @@
     {
       "symbol": "EGX:INEG",
       "price": 0.55,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:INFI",
+      "price": 101.2,
       "signal": "NEUTRAL",
       "strategies_triggered": [],
       "volume_spike": false
@@ -1116,6 +1184,13 @@
     {
       "symbol": "EGX:LCSW",
       "price": 25.28,
+      "signal": "NEUTRAL",
+      "strategies_triggered": [],
+      "volume_spike": false
+    },
+    {
+      "symbol": "EGX:LUTS",
+      "price": 0.59,
       "signal": "NEUTRAL",
       "strategies_triggered": [],
       "volume_spike": false
@@ -1256,8 +1331,9 @@
     {
       "symbol": "EGX:MMAT",
       "price": 2.92,
-      "signal": "BUY",
+      "signal": "STRONG BUY",
       "strategies_triggered": [
+        "Continuation",
         "Trend"
       ],
       "volume_spike": false
@@ -1513,8 +1589,9 @@
     {
       "symbol": "EGX:QNBE",
       "price": 39.61,
-      "signal": "BUY",
+      "signal": "STRONG BUY",
       "strategies_triggered": [
+        "Continuation",
         "Trend"
       ],
       "volume_spike": false
@@ -1585,8 +1662,9 @@
     {
       "symbol": "EGX:SAUD",
       "price": 15.0,
-      "signal": "BUY",
+      "signal": "STRONG BUY",
       "strategies_triggered": [
+        "Continuation",
         "Trend"
       ],
       "volume_spike": false
@@ -1696,8 +1774,10 @@
     {
       "symbol": "EGX:SWDY",
       "price": 76.53,
-      "signal": "NEUTRAL",
-      "strategies_triggered": [],
+      "signal": "BUY",
+      "strategies_triggered": [
+        "Continuation"
+      ],
       "volume_spike": false
     },
     {
@@ -1726,8 +1806,9 @@
     {
       "symbol": "EGX:TMGH",
       "price": 72.0,
-      "signal": "BUY",
+      "signal": "STRONG BUY",
       "strategies_triggered": [
+        "Continuation",
         "Trend"
       ],
       "volume_spike": false

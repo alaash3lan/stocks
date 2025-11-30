@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-30",
+    "analysis_time": "08:43:25",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "MCRO",
+    "current_price": 1.3,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "BUY",
+      "patterns_detected": [
+        {
+          "pattern": "Symmetrical Triangle (Bullish Breakout)",
+          "quality": "Medium",
+          "breakout": true,
+          "target": 0.94,
+          "stop_loss": 0.42
+        }
+      ],
+      "recommendation": {
+        "action": "BUY",
+        "reasoning": "Confirmed Symmetrical Triangle (Bullish Breakout) breakout",
+        "target": 0.94,
+        "stop_loss": 0.42
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No continuation patterns found"
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "BUY",
+      "indicators": {
+        "strategy": "Trend Following",
+        "signal": "BUY",
+        "quality": "High",
+        "indicators": {
+          "ma_10": 0.8541870789999999,
+          "ma_20": 0.7091060195000001,
+          "ma_50": 0.5646952166,
+          "adx": 44.68060376280994,
+          "plus_di": 51.512437918049784,
+          "minus_di": 7.580669293362668
+        },
+        "target": "OPEN",
+        "stop": 0.5646952166
+      },
+      "recommendation": {
+        "action": "BUY",
+        "target": "OPEN",
+        "stop_loss": 0.56,
+        "reasoning": "Price > 10MA > 20MA > 50MA with strong ADX"
+      }
+    }
+  },
+  "advanced_indicators": {
+    "obv_divergence": null,
+    "atr": {
+      "atr": 0.1235395610914597,
+      "stop_loss": 1.0529208778170807,
+      "target": 1.7941582443658388
+    },
+    "bollinger_squeeze": null
+  },
+  "volume_analysis": {
+    "volume_spike": true,
+    "explanation": "Strong volume confirmation (1.5x+ above average)"
+  },
+  "final_consensus": {
+    "signal": "STRONG BUY",
+    "confidence": "High",
+    "reasoning": "Confluence of multiple strategies"
+  }
+}

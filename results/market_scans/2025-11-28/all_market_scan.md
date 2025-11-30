@@ -1,10 +1,10 @@
 # 🚀 Market Scan Report: 2025-11-28
 
-**Total Analyzed:** 227
+**Total Analyzed:** 229
 **Strong Buy:** 4
 **Buy:** 70
 **Sell:** 24
-**Neutral:** 153
+**Neutral:** 155
 
 ## 🏆 Top Picks (Strong Buy)
 | Rank | Symbol | Price | Signal | Reason | Target | Stop |
@@ -116,7 +116,7 @@
 | EGX:UNIP | 0.25 | Trend Breakdown | 🔥 |
 | EGX:UTOP | 30.76 | Trend Breakdown | 📊 |
 
-## ⚪ Neutral (No Clear Signal) - Showing 20 of 129
+## ⚪ Neutral (No Clear Signal) - Showing 20 of 131
 | Symbol | Price | Volume |
 |---|---|---|
 | EGX:ACRO | 105.0 | 📊 |

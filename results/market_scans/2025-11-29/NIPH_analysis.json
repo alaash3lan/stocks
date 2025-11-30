@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "analysis_date": "2025-11-29",
+    "analysis_time": "15:40:34",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "NIPH",
+    "current_price": 91.3,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No reversal patterns found"
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No continuation patterns found"
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "NEUTRAL",
+      "indicators": {
+        "strategy": "Trend Following",
+        "signal": "NEUTRAL",
+        "quality": "Low",
+        "indicators": {
+          "ma_10": 102.87,
+          "ma_20": 79.7813509675,
+          "ma_50": 51.9155290468,
+          "adx": 50.34849711299194
+        },
+        "stop": null
+      },
+      "recommendation": {
+        "action": "NEUTRAL",
+        "target": null,
+        "stop_loss": null,
+        "reasoning": "No clear trend signal"
+      }
+    }
+  },
+  "advanced_indicators": {
+    "obv_divergence": null,
+    "atr": {
+      "atr": 15.044870349382437,
+      "stop_loss": 61.210259301235126,
+      "target": 151.47948139752975
+    },
+    "bollinger_squeeze": null
+  },
+  "volume_analysis": {
+    "volume_spike": false,
+    "explanation": "Normal volume"
+  },
+  "final_consensus": {
+    "signal": "NEUTRAL",
+    "confidence": "Medium",
+    "reasoning": "No clear actionable signals"
+  }
+}

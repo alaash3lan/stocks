@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import List, Optional
 from enum import Enum
 import os
+import datetime
 
 class ShariahStatus(Enum):
     COMPLIANT = "✅ COMPLIANT"
@@ -39,7 +40,7 @@ class StockAnalysis:
 class ShariahScreener:
     # Prohibited sectors
     PROHIBITED_SECTORS = {
-        'Finance', 'Banking', 'Insurance', 'Tobacco', 'Alcohol', 'Gambling'
+         'Banking', 'Insurance', 'Tobacco', 'Alcohol', 'Gambling'
     }
     
     # Companies known to have lending activities (Microfinance, Consumer Finance, BNPL)
@@ -159,9 +160,11 @@ class ShariahScreener:
             write_table(f, unknown, show_reason=True)
 
 def main():
-    screener = ShariahScreener('results/2025-11-22/stocks_data.json')
+    date = datetime.datetime.now().strftime("%Y-%m-%d")
+    stocks_file = os.path.join("results", "latest") + f"/stocks_data.json"
+    screener = ShariahScreener(stocks_file)
     results = screener.screen_all()
-    screener.generate_files(results, '/home/alaa/work/obsidian/notes/alaa_notes/invest/sahm/crawler/')
+    screener.generate_files(results, 'results/latest/')
     
     print(f"Compliant: {len([r for r in results if r.status == ShariahStatus.COMPLIANT])}")
     print(f"Non-Compliant: {len([r for r in results if r.status == ShariahStatus.NON_COMPLIANT])}")
