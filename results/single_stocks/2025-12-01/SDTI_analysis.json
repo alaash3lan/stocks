@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "analysis_date": "2025-12-01",
+    "analysis_time": "15:24:37",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "SDTI",
+    "current_price": 23.71,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No reversal patterns found"
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No continuation patterns found"
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "BUY",
+      "indicators": {
+        "strategy": "Trend Following",
+        "signal": "BUY",
+        "quality": "High",
+        "indicators": {
+          "ma_10": 20.37,
+          "ma_20": 18.839000000000002,
+          "ma_50": 17.6554,
+          "adx": 28.39227601899533,
+          "plus_di": 37.845682411356925,
+          "minus_di": 9.053619961810686
+        },
+        "target": "OPEN",
+        "stop": 17.6554
+      },
+      "recommendation": {
+        "action": "BUY",
+        "target": "OPEN",
+        "stop_loss": 17.66,
+        "reasoning": "Price > 10MA > 20MA > 50MA with strong ADX"
+      }
+    }
+  },
+  "advanced_indicators": {
+    "obv_divergence": null,
+    "atr": {
+      "atr": 1.478712939728686,
+      "stop_loss": 20.75257412054263,
+      "target": 29.624851758914744
+    },
+    "bollinger_squeeze": null
+  },
+  "volume_analysis": {
+    "volume_spike": false,
+    "explanation": "Normal volume"
+  },
+  "final_consensus": {
+    "signal": "BUY",
+    "confidence": "Medium",
+    "reasoning": "Trend Following Signal"
+  }
+}

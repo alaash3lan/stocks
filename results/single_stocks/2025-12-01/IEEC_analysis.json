@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "analysis_date": "2025-12-01",
+    "analysis_time": "15:32:19",
+    "timeframe": "Weekly",
+    "methodology": "Tri-Strategy Analysis (Reversal + Continuation + Trend)"
+  },
+  "stock": {
+    "symbol": "IEEC",
+    "current_price": 0.4,
+    "currency": "USD"
+  },
+  "strategies": {
+    "classic_patterns": {
+      "description": "Reversal Patterns (Peter Brandt)",
+      "signal": "NEUTRAL",
+      "patterns_detected": [],
+      "recommendation": {
+        "action": "WAIT",
+        "reasoning": "No reversal patterns found"
+      }
+    },
+    "continuation_patterns": {
+      "description": "Momentum Patterns (Flags/Triangles)",
+      "signal": "BUY",
+      "patterns_detected": [
+        {
+          "pattern": "Momentum Breakout (In Progress)",
+          "quality": "Medium",
+          "breakout": true,
+          "target": 0.51,
+          "stop_loss": 0.33
+        }
+      ],
+      "recommendation": {
+        "action": "BUY",
+        "reasoning": "Confirmed Momentum Breakout (In Progress) breakout",
+        "target": 0.51,
+        "stop_loss": 0.33
+      }
+    },
+    "trend_following": {
+      "description": "Trend Following (MA Crossover)",
+      "signal": "BUY",
+      "indicators": {
+        "strategy": "Trend Following",
+        "signal": "BUY",
+        "quality": "High",
+        "indicators": {
+          "ma_10": 0.3649,
+          "ma_20": 0.34950000000000003,
+          "ma_50": 0.33796000000000004,
+          "adx": 29.409050760757562,
+          "plus_di": 32.43138174234284,
+          "minus_di": 8.918772867683382
+        },
+        "target": "OPEN",
+        "stop": 0.33796000000000004
+      },
+      "recommendation": {
+        "action": "BUY",
+        "target": "OPEN",
+        "stop_loss": 0.34,
+        "reasoning": "Price > 10MA > 20MA > 50MA with strong ADX"
+      }
+    }
+  },
+  "advanced_indicators": {
+    "obv_divergence": null,
+    "atr": {
+      "atr": 0.0277116505138343,
+      "stop_loss": 0.34957669897233146,
+      "target": 0.5158466020553372
+    },
+    "bollinger_squeeze": null
+  },
+  "volume_analysis": {
+    "volume_spike": false,
+    "explanation": "Normal volume"
+  },
+  "final_consensus": {
+    "signal": "STRONG BUY",
+    "confidence": "High",
+    "reasoning": "Confluence of multiple strategies"
+  }
+}
